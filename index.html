@@ -1921,7 +1921,7 @@
          貼在下方引號內！
          範例：const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxxxx.../exec';
          ========================================================= */
-       const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzsqX6Xrhy-WeukEsYA7IS0iLKVdqO7sYBgVDKNfOBAeJ3Jt2z52cq4MDQnpoz-6IDQ/exec';
+      const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzsqX6Xrhy-WeukEsYA7IS0iLKVdqO7sYBgVDKNfOBAeJ3Jt2z52cq4MDQnpoz-6IDQ/exec';
 
       /* =========================================================
          1. CONSTANTS, DEFAULTS & STATE
@@ -2929,6 +2929,8 @@
         const fAss = document.getElementById('ov-filter-assignee').value;
         const fSt = document.getElementById('ov-filter-status').value;
         const fTag = document.getElementById('ov-filter-tag').value;
+        const indexMap = new Map(state.tasks.map((t, i) => [t.id, i]));
+        const colOrderMap = new Map(state.colleagues.map((c, i) => [c, i]));
 
         const filtered = baseTasks.filter(t => {
           if (overviewCompFilter === 'done' && t.status !== '已完成') return false;
@@ -2945,6 +2947,16 @@
             if (!hay.includes(q)) return false;
           }
           return true;
+        }).sort((a, b) => {
+          // 1. 先依同事順序（與看板左右順序同步）排列
+          const rankA = colOrderMap.has(a.assignee) ? colOrderMap.get(a.assignee) : Number.MAX_SAFE_INTEGER;
+          const rankB = colOrderMap.has(b.assignee) ? colOrderMap.get(b.assignee) : Number.MAX_SAFE_INTEGER;
+          if (rankA !== rankB) return rankA - rankB;
+          if (a.assignee !== b.assignee) {
+            return String(a.assignee || '').localeCompare(String(b.assignee || ''), 'zh-Hant');
+          }
+          // 2. 同一位同事的任務依看板規則：緊急 > 到期日先後 > 輸入時間先後
+          return compareKanbanTasks(a, b, indexMap);
         });
 
         const tbody = document.getElementById('overview-tbody');
