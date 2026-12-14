@@ -1,0 +1,3537 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="飛鴿傳書" />
+  <title>飛鴿傳書 — 企業任務驛站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       90s MARIO 16-BIT PIXEL + ANCIENT CHINESE SCROLL THEME
+       ========================================================= */
+    :root {
+      --sky-top: #5c94fc;
+      --sky-bottom: #92b8ff;
+      --brick: #c84c0c;
+      --brick-dark: #882c00;
+      --gold: #fbd000;
+      --gold-dark: #c88a00;
+      --pipe-green: #00a800;
+      --pipe-dark: #006800;
+      --mario-red: #e52521;
+      --mario-red-dark: #9c120f;
+      --ink: #1b1b2f;
+      --paper: #fcf5e5;
+      --paper-dark: #efe1c1;
+      --wood-light: #a66734;
+      --wood-dark: #5c3317;
+      --border: #1b1b2f;
+      --shadow-px: 4px 4px 0 #1b1b2f;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Noto Sans TC', 'DotGothic16', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 68%, #cbe0ff 100%);
+      background-attachment: fixed;
+    }
+
+    /* Pixel Clouds Decorative Layer */
+    .sky-clouds {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.55;
+    }
+    .cloud {
+      position: absolute;
+      background: #ffffff;
+      border: 3px solid #1b1b2f;
+      border-radius: 6px;
+      box-shadow: 4px 4px 0 rgba(27, 27, 47, 0.2);
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: #ffffff;
+      border: 3px solid #1b1b2f;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+    }
+    .cloud-1 { width: 110px; height: 34px; top: 48px; left: 6%; animation: cloudFloat 36s linear infinite; }
+    .cloud-1::before { width: 42px; height: 22px; top: -22px; left: 16px; }
+    .cloud-1::after { width: 32px; height: 15px; top: -15px; right: 16px; }
+
+    .cloud-2 { width: 135px; height: 38px; top: 115px; left: 62%; animation: cloudFloat 48s linear infinite reverse; }
+    .cloud-2::before { width: 52px; height: 24px; top: -24px; left: 22px; }
+    .cloud-2::after { width: 38px; height: 18px; top: -18px; right: 20px; }
+
+    .cloud-3 { width: 92px; height: 30px; top: 210px; left: 32%; animation: cloudFloat 55s linear infinite; }
+    .cloud-3::before { width: 36px; height: 18px; top: -18px; left: 14px; }
+
+    @keyframes cloudFloat {
+      0% { transform: translateX(-25px); }
+      50% { transform: translateX(35px); }
+      100% { transform: translateX(-25px); }
+    }
+
+    /* Main App Wrapper */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 12px 14px 64px;
+    }
+
+    .pixel-font {
+      font-family: 'DotGothic16', 'Noto Sans TC', monospace;
+      letter-spacing: 0.03em;
+    }
+
+    /* =========================================================
+       TOP HEADER BAR (White Pigeon Pixel Logo + Big Send Button)
+       ========================================================= */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(180deg, #252545 0%, #1b1b2f 100%);
+      color: #fff;
+      border: 4px solid #1b1b2f;
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: 0 5px 0 #0e0e1a, inset 0 3px 0 rgba(255,255,255,0.18);
+      margin-bottom: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .pigeon-logo-box {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #62a5ff 0%, #3a7be0 100%);
+      border: 3px solid #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 0 #0e0e1a, inset 0 -4px 0 rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.12rem, 2.3vw, 1.65rem);
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 3px 3px 0 #000;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.78rem;
+      color: #cfe0ff;
+      letter-spacing: 0.05em;
+    }
+
+    /* Big Send Pigeon Button (Top Right ONLY) */
+    .btn-send-hero {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(180deg, #ff4b47 0%, var(--mario-red) 58%, var(--mario-red-dark) 100%);
+      border: 4px solid #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 5px 0 #6b0806, 0 0 0 3px #1b1b2f;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      text-shadow: 2px 2px 0 #6b0806;
+      letter-spacing: 0.04em;
+    }
+    .btn-send-hero:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #6b0806, 0 0 0 3px #1b1b2f;
+    }
+    .btn-send-hero:active,
+    .btn-send-hero.active-view {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #6b0806, 0 0 0 3px #1b1b2f;
+    }
+    .btn-send-hero.active-view {
+      background: linear-gradient(180deg, #ffe24d 0%, var(--gold) 65%, var(--gold-dark) 100%);
+      color: #1b1b2f;
+      text-shadow: 1px 1px 0 #fff7c2;
+      box-shadow: 0 3px 0 #7a5200, 0 0 0 3px #1b1b2f;
+    }
+
+    /* =========================================================
+       NAVIGATION TABS
+       ========================================================= */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #1b1b2f;
+      background: #fff8e7;
+      border: 3px solid var(--border);
+      border-radius: 11px;
+      box-shadow: 0 4px 0 var(--border);
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .nav-tab:hover {
+      background: #fff1c2;
+      transform: translateY(-1px);
+    }
+    .nav-tab.active {
+      background: linear-gradient(180deg, #ffe24d 0%, var(--gold) 100%);
+      color: #1b1b2f;
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    /* =========================================================
+       PIXEL BUTTONS & PANELS
+       ========================================================= */
+    .pixel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1b1b2f;
+      background: linear-gradient(180deg, #ffffff 0%, #f0e6d2 100%);
+      border: 3px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 3px 0 var(--border);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    }
+    .pixel-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .pixel-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .pixel-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .pixel-btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-width: 2.5px;
+      box-shadow: 0 2px 0 var(--border);
+    }
+    .pixel-btn-xs {
+      padding: 3px 7px;
+      font-size: 0.74rem;
+      border-width: 2px;
+      border-radius: 7px;
+      box-shadow: 0 2px 0 var(--border);
+    }
+    .pixel-btn-gold {
+      background: linear-gradient(180deg, #ffe55c 0%, var(--gold) 100%);
+    }
+    .pixel-btn-green {
+      background: linear-gradient(180deg, #32d232 0%, var(--pipe-green) 100%);
+      color: #fff;
+      text-shadow: 1px 1px 0 var(--pipe-dark);
+    }
+    .pixel-btn-red {
+      background: linear-gradient(180deg, #ff5450 0%, var(--mario-red) 100%);
+      color: #fff;
+      text-shadow: 1px 1px 0 var(--mario-red-dark);
+    }
+
+    .panel-card {
+      background: var(--paper);
+      border: 4px solid var(--border);
+      border-radius: 15px;
+      box-shadow: 0 6px 0 var(--border);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 3px dashed #d5c29d;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       FORM INPUTS
+       ========================================================= */
+    .pixel-input, .pixel-select, .pixel-textarea {
+      width: 100%;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+      border: 2.5px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      transition: box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .pixel-input:focus, .pixel-select:focus, .pixel-textarea:focus {
+      box-shadow: 0 0 0 3px rgba(251, 208, 0, 0.75);
+    }
+
+    /* =========================================================
+       COLLEAGUE AVATAR & COLORED NAME BADGES
+       ========================================================= */
+    .colleague-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+    .colleague-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #1b1b2f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 1px 1px 0 #1b1b2f;
+      line-height: 1;
+    }
+    .colleague-avatar-lg {
+      width: 30px;
+      height: 30px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+    .colleague-name-text {
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    /* =========================================================
+       URGENT BADGE (Red bg, Black border, Blinking White "急")
+       ========================================================= */
+    .urgent-badge-blink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #dc2626;
+      color: #ffffff;
+      border: 2px solid #000000;
+      border-radius: 5px;
+      padding: 0 5px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-right: 5px;
+      vertical-align: middle;
+      box-shadow: 1.5px 1.5px 0 #000000;
+      animation: urgentTextBlink 0.75s steps(2, start) infinite;
+    }
+    @keyframes urgentTextBlink {
+      0%, 100% { color: #ffffff; }
+      50% { color: #dc2626; }
+    }
+
+    /* Status Pill & Inline Select */
+    .status-select {
+      padding: 3px 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 2px solid #1b1b2f;
+      border-radius: 7px;
+      cursor: pointer;
+      background: #ffffff;
+      color: #1b1b2f;
+      max-width: 100%;
+    }
+    .st-unopened { background: #fef3c7; color: #92400e; }
+    .st-pending { background: #e0f2fe; color: #075985; }
+    .st-progress { background: #ede9fe; color: #5b21b6; }
+    .st-confirm { background: #ffedd5; color: #9a3412; }
+    .st-done { background: #dcfce7; color: #166534; }
+    .st-hold { background: #f3f4f6; color: #4b5563; }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #fff3c4;
+      color: #7c2d12;
+      border: 1.5px solid #1b1b2f;
+      border-radius: 999px;
+      margin: 1px 3px 1px 0;
+      white-space: nowrap;
+    }
+
+    .rem-pill {
+      display: inline-block;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      border-radius: 7px;
+      border: 2px solid #1b1b2f;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .rem-overdue { background: #fee2e2; color: #991b1b; }
+    .rem-urgent { background: #ffedd5; color: #9a3412; }
+    .rem-normal { background: #ecfeff; color: #155e75; }
+    .rem-done { background: #dcfce7; color: #166534; }
+
+    /* Progress Display & Quick-Edit Button */
+    .progress-trigger {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: left;
+      background: #eef6ff;
+      color: #1e3a8a;
+      border: 1.5px solid #93c5fd;
+      border-radius: 7px;
+      padding: 2px 7px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.32;
+      cursor: pointer;
+      max-width: 100%;
+      word-break: break-word;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .progress-trigger:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+    .progress-trigger.is-empty {
+      background: #f8fafc;
+      color: #64748b;
+      border-style: dashed;
+      border-color: #cbd5e1;
+      font-weight: 600;
+    }
+    .progress-trigger.is-empty:hover {
+      background: #fef9c3;
+      color: #713f12;
+      border-color: #1b1b2f;
+    }
+
+    /* =========================================================
+       OVERVIEW PAGE: SCOPE TOGGLE, DONE/UNDONE TOGGLE, COMPACT TABLE & MOBILE CARDS
+       ========================================================= */
+    .overview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .toolbar-left-groups {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scope-toggle-group {
+      display: inline-flex;
+      background: #e9dcc0;
+      border: 2.5px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 3px;
+    }
+    .scope-btn {
+      border: 2px solid transparent;
+      background: transparent;
+      color: #4b3d28;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .scope-btn.active {
+      background: var(--gold);
+      color: #1b1b2f;
+      border-color: var(--border);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kpi-box {
+      background: #fffdf7;
+      border: 2.5px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      box-shadow: 0 2px 0 var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #5b4d37;
+      white-space: nowrap;
+    }
+    .kpi-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .kpi-icon {
+      font-size: 1.25rem;
+    }
+
+    .overview-filters {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Desktop Overview Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 3px solid var(--border);
+      border-radius: 11px;
+      background: #ffffff;
+    }
+    .overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .overview-table thead th {
+      background: #1b1b2f;
+      color: var(--gold);
+      font-weight: 800;
+      padding: 7px 8px;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 3px solid #1b1b2f;
+      font-size: 0.82rem;
+    }
+    .overview-table tbody td {
+      padding: 5px 8px;
+      border-bottom: 1.5px solid #ede2c8;
+      vertical-align: middle;
+      line-height: 1.3;
+    }
+    .overview-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .overview-table tbody tr:hover {
+      background: #fffaf0;
+    }
+
+    /* Mobile Overview Cards */
+    .mobile-overview-list {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .m-task-card {
+      background: #ffffff;
+      border: 2.5px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      box-shadow: 0 2px 0 var(--border);
+    }
+    .m-task-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .m-assignee-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex-wrap: nowrap;
+    }
+    .m-assignee-label {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #4b3518;
+      background: #f5e6c4;
+      border: 1.5px solid #1b1b2f;
+      border-radius: 5px;
+      padding: 1px 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.25;
+    }
+    .m-task-title {
+      font-size: 0.88rem;
+      font-weight: 900;
+      line-height: 1.28;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .m-task-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      flex-wrap: nowrap;
+      padding-top: 4px;
+      border-top: 1.5px dashed #e7d7b5;
+      width: 100%;
+    }
+    .m-due-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+    .m-due-text {
+      font-weight: 800;
+      font-size: 0.74rem;
+      color: #1b1b2f;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+    .m-task-meta .rem-pill {
+      font-size: 0.7rem;
+      padding: 1px 5px;
+      border-width: 1.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .m-status-wrap {
+      flex-shrink: 1;
+      min-width: 0;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .m-task-meta .status-select {
+      font-size: 0.72rem;
+      padding: 2px 3px;
+      border-width: 1.5px;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .m-task-progress {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      display: flex;
+      align-items: flex-start;
+    }
+    .m-task-progress .progress-trigger {
+      font-size: 0.73rem;
+      padding: 2px 6px;
+      width: 100%;
+    }
+    .m-task-extra {
+      margin-top: 3px;
+      font-size: 0.73rem;
+      color: #554731;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.25;
+    }
+
+    /* =========================================================
+       CHINESE ANCIENT SCROLL KANBAN (HORIZONTAL SCROLL & COLUMN MOVE)
+       ========================================================= */
+    .kanban-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .kanban-hint {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #4f3a1c;
+      background: #fff6db;
+      border: 2px dashed #b88b4a;
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+    }
+
+    .scroll-board {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 18px;
+      align-items: flex-start;
+      overflow-x: auto;
+      overflow-y: visible;
+      padding: 6px 6px 16px;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+    }
+    .scroll-board::-webkit-scrollbar {
+      height: 12px;
+    }
+    .scroll-board::-webkit-scrollbar-track {
+      background: #e6d5b2;
+      border: 2px solid #1b1b2f;
+      border-radius: 999px;
+    }
+    .scroll-board::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #c98647 0%, #8c5120 100%);
+      border: 2px solid #1b1b2f;
+      border-radius: 999px;
+    }
+
+    .scroll-column {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 286px;
+      width: 286px;
+      scroll-snap-align: start;
+      transition: transform 0.15s ease;
+    }
+
+    .scroll-roller {
+      height: 18px;
+      background: linear-gradient(180deg, #c98647 0%, var(--wood-light) 45%, var(--wood-dark) 100%);
+      border: 3px solid #1b1b2f;
+      border-radius: 999px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 3px 0 rgba(27, 27, 47, 0.45);
+    }
+    .scroll-roller::before, .scroll-roller::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 13px;
+      height: 22px;
+      background: linear-gradient(180deg, #ffe27a 0%, #c8961c 100%);
+      border: 3px solid #1b1b2f;
+      border-radius: 5px;
+    }
+    .scroll-roller::before { left: -6px; }
+    .scroll-roller::after { right: -6px; }
+
+    .scroll-body {
+      margin: -6px 9px;
+      padding: 16px 10px 16px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(210, 175, 115, 0.16), transparent 55%),
+        linear-gradient(90deg, #e7d3aa 0%, #fbf3df 8%, #fdf7e7 50%, #fbf3df 92%, #e7d3aa 100%);
+      border-left: 3px solid #1b1b2f;
+      border-right: 3px solid #1b1b2f;
+      min-height: 250px;
+      position: relative;
+      z-index: 1;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .scroll-column.drag-over .scroll-body {
+      background: linear-gradient(90deg, #dcfce7 0%, #f0fdf4 50%, #dcfce7 100%);
+      box-shadow: inset 0 0 0 4px #16a34a;
+    }
+
+    .scroll-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #c9b082;
+    }
+
+    .scroll-header-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .col-move-btn {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #4b3315;
+      background: #f5e6c4;
+      border: 2px solid #1b1b2f;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #1b1b2f;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+    .col-move-btn:hover:not(:disabled) {
+      background: var(--gold);
+    }
+    .col-move-btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #1b1b2f;
+    }
+    .col-move-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .scroll-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 6px;
+      border: 2px solid #b91c1c;
+      border-radius: 6px;
+      color: #b91c1c;
+      font-size: 0.74rem;
+      font-weight: 900;
+      background: rgba(185, 28, 28, 0.08);
+      transform: rotate(-3deg);
+    }
+
+    .scroll-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 150px;
+    }
+
+    .slip-card {
+      background: #fffdf8;
+      border: 2px solid #7d6340;
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: grab;
+      transition: transform 0.12s ease;
+      position: relative;
+    }
+    .slip-card:hover {
+      transform: translateY(-1px);
+    }
+    .slip-card:active {
+      cursor: grabbing;
+    }
+    .slip-card.dragging {
+      opacity: 0.45;
+    }
+
+    .slip-card.is-urgent {
+      border: 3px solid #dc2626;
+      background: linear-gradient(180deg, #fff5f5 0%, #ffe4e6 100%);
+      box-shadow: 0 0 0 2px #1b1b2f, 0 4px 10px rgba(220, 38, 38, 0.28);
+      animation: urgentCardPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes urgentCardPulse {
+      0%, 100% { box-shadow: 0 0 0 2px #1b1b2f, 0 0 0 4px rgba(220, 38, 38, 0.18); }
+      50% { box-shadow: 0 0 0 2px #1b1b2f, 0 0 14px 3px rgba(220, 38, 38, 0.55); }
+    }
+
+    .slip-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #1b1b2f;
+      line-height: 1.35;
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+
+    .slip-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: #5c4b32;
+    }
+
+    .slip-detail-box {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1.5px dashed #d7c39d;
+      font-size: 0.78rem;
+      color: #3f3220;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .slip-progress-box {
+      background: #eef6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 6px;
+      padding: 4px 7px;
+      color: #1e3a8a;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: break-word;
+      cursor: pointer;
+    }
+    .slip-progress-box:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+    .slip-progress-box.is-empty {
+      background: #f8fafc;
+      border-style: dashed;
+      border-color: #cbd5e1;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .scroll-empty {
+      text-align: center;
+      padding: 22px 10px;
+      color: #9b8460;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 2px dashed #d3be97;
+      border-radius: 10px;
+    }
+
+    /* =========================================================
+       SEND PIGEON PAGE
+       ========================================================= */
+    .send-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #1b1b2f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .req-star { color: #dc2626; }
+    .opt-note { font-size: 0.75rem; color: #786548; font-weight: 700; }
+
+    .assignee-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 9px;
+      background: #fffdf8;
+      border: 2.5px solid var(--border);
+      border-radius: 11px;
+    }
+    .assignee-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      background: #ffffff;
+      border: 2px solid #1b1b2f;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+    .assignee-chip:hover {
+      background: #fff6d6;
+    }
+    .assignee-chip.selected {
+      background: #fde047;
+      box-shadow: 0 2px 0 #1b1b2f;
+      transform: translateY(-1px);
+    }
+
+    .quick-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .quick-tag-btn {
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #fff3c4;
+      color: #7c2d12;
+      border: 2px solid #1b1b2f;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .quick-tag-btn:hover {
+      background: var(--gold);
+    }
+
+    /* =========================================================
+       SETTINGS PAGE
+       ========================================================= */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .setting-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+      max-height: 390px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 2.5px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    .log-item {
+      background: #ffffff;
+      border: 2px solid #d5c29d;
+      border-left: 5px solid #1b1b2f;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .api-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border: 2px solid #1b1b2f;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+    .api-ok { background: #dcfce7; color: #166534; }
+    .api-local { background: #fef3c7; color: #92400e; }
+
+    /* =========================================================
+       MODALS & PIGEON PIXEL ANIMATION OVERLAY
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 15, 30, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--paper);
+      border: 4px solid #1b1b2f;
+      border-radius: 16px;
+      box-shadow: 0 8px 0 #000;
+      padding: 16px;
+    }
+
+    .pigeon-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10, 14, 30, 0.86);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .pigeon-stage-wrap {
+      width: 100%;
+      max-width: 780px;
+      background: #1b1b2f;
+      border: 5px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 10px 0 #000;
+      overflow: hidden;
+    }
+    #pigeon-canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      image-rendering: pixelated;
+      background: #5c94fc;
+    }
+    .pigeon-caption {
+      padding: 12px 16px;
+      background: #1b1b2f;
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+    }
+    .toast-msg {
+      padding: 10px 14px;
+      border: 3px solid #1b1b2f;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 0 #1b1b2f;
+      background: #ffffff;
+      color: #1b1b2f;
+      animation: toastSlide 0.2s ease;
+    }
+    .toast-success { background: #dcfce7; color: #14532d; }
+    .toast-error { background: #fee2e2; color: #7f1d1d; }
+    .toast-info { background: #fef9c3; color: #713f12; }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS (Optimized for iPhone 13 390px)
+       ========================================================= */
+    @media (max-width: 980px) {
+      .send-layout, .settings-grid {
+        grid-template-columns: 1fr;
+      }
+      .overview-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        padding: 8px 8px 56px;
+      }
+      .top-header {
+        padding: 10px 11px;
+        gap: 9px;
+        margin-bottom: 9px;
+      }
+      .pigeon-logo-box {
+        width: 44px;
+        height: 44px;
+      }
+      .btn-send-hero {
+        width: 100%;
+        padding: 11px 14px;
+        font-size: 1rem;
+      }
+      .nav-bar {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 9px;
+      }
+      .nav-tab {
+        justify-content: center;
+        padding: 8px 4px;
+        font-size: 0.76rem;
+        gap: 3px;
+        white-space: nowrap;
+      }
+      .panel-card {
+        padding: 10px 9px;
+        border-width: 3px;
+      }
+      .scope-btn {
+        padding: 5px 8px;
+        font-size: 0.76rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+        margin-bottom: 8px;
+      }
+      .kpi-box {
+        padding: 5px 4px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 2px;
+      }
+      .kpi-label {
+        font-size: 0.66rem;
+      }
+      .kpi-val {
+        font-size: 1.02rem;
+      }
+      .kpi-icon {
+        display: none;
+      }
+      .overview-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      #ov-search {
+        grid-column: 1 / -1;
+      }
+      .pixel-input, .pixel-select {
+        padding: 6px 8px;
+        font-size: 0.82rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .table-wrap {
+        display: none;
+      }
+      .mobile-overview-list {
+        display: flex;
+      }
+      .scroll-column {
+        flex: 0 0 82vw;
+        width: 82vw;
+        max-width: 310px;
+      }
+      #pigeon-canvas {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative Mario Pixel Clouds -->
+  <div class="sky-clouds" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- TOP HEADER: 16-bit White Pigeon SVG + Prominent Send Task Button ONLY -->
+    <header class="top-header">
+      <div class="brand-block">
+        <div class="pigeon-logo-box" title="飛鴿傳書">
+          <svg viewBox="0 0 16 16" width="40" height="40" shape-rendering="crispEdges" aria-label="白鴿圖示">
+            <rect x="9" y="2" width="3" height="1" fill="#1b1b2f"/>
+            <rect x="8" y="3" width="1" height="2" fill="#1b1b2f"/>
+            <rect x="12" y="3" width="1" height="2" fill="#1b1b2f"/>
+            <rect x="13" y="4" width="2" height="1" fill="#f59e0b"/>
+            <rect x="13" y="5" width="1" height="1" fill="#d97706"/>
+            <rect x="9" y="3" width="3" height="3" fill="#ffffff"/>
+            <rect x="11" y="4" width="1" height="1" fill="#1b1b2f"/>
+            <rect x="4" y="3" width="3" height="1" fill="#1b1b2f"/>
+            <rect x="3" y="4" width="1" height="2" fill="#1b1b2f"/>
+            <rect x="4" y="4" width="4" height="2" fill="#ffffff"/>
+            <rect x="5" y="5" width="3" height="1" fill="#dbeafe"/>
+            <rect x="2" y="6" width="10" height="4" fill="#ffffff"/>
+            <rect x="1" y="7" width="1" height="2" fill="#1b1b2f"/>
+            <rect x="2" y="6" width="2" height="1" fill="#dbeafe"/>
+            <rect x="4" y="8" width="6" height="2" fill="#e2e8f0"/>
+            <rect x="1" y="9" width="2" height="2" fill="#ffffff"/>
+            <rect x="0" y="10" width="1" height="1" fill="#1b1b2f"/>
+            <rect x="3" y="10" width="8" height="1" fill="#1b1b2f"/>
+            <rect x="11" y="6" width="1" height="4" fill="#1b1b2f"/>
+            <rect x="6" y="11" width="1" height="2" fill="#f59e0b"/>
+            <rect x="8" y="11" width="1" height="2" fill="#f59e0b"/>
+            <rect x="6" y="13" width="2" height="1" fill="#d97706"/>
+            <rect x="8" y="13" width="2" height="1" fill="#d97706"/>
+            <rect x="10" y="9" width="4" height="2" fill="#fde68a"/>
+            <rect x="11" y="9" width="2" height="2" fill="#dc2626"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title pixel-font">飛鴿傳書 — 企業任務驛站</h1>
+          <p class="brand-sub">16-BIT 像素驛站 × 古風捲軸看板</p>
+        </div>
+      </div>
+
+      <button id="btn-hero-send" type="button" class="btn-send-hero pixel-font">
+        🕊️ 飛鴿傳書（寄任務）
+      </button>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="nav-bar" aria-label="主要功能選單">
+      <button type="button" class="nav-tab active" data-page="overview">📊 任務總覽</button>
+      <button type="button" class="nav-tab" data-page="scroll">📜 捲軸看板</button>
+      <button type="button" class="nav-tab" data-page="advanced">📋 進階看板</button>
+      <button type="button" class="nav-tab" data-page="settings">⚙️ 設定</button>
+    </nav>
+
+    <!-- =======================================================
+         PAGE 1: 任務總覽 (Default Home Page)
+         ======================================================= -->
+    <section id="page-overview" class="page-section">
+      <div class="panel-card">
+        <div class="overview-toolbar">
+          <div class="toolbar-left-groups">
+            <div class="scope-toggle-group" role="group" aria-label="紀錄範圍切換">
+              <button id="btn-scope-current" type="button" class="scope-btn active">📅 顯示當月紀錄</button>
+              <button id="btn-scope-all" type="button" class="scope-btn">🗂️ 顯示全部紀錄</button>
+            </div>
+
+            <div class="scope-toggle-group" role="group" aria-label="完成狀態切換">
+              <button id="btn-comp-all" type="button" class="scope-btn active">📋 全部</button>
+              <button id="btn-comp-undone" type="button" class="scope-btn">⏳ 未完成</button>
+              <button id="btn-comp-done" type="button" class="scope-btn">✅ 已完成</button>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button id="btn-gas-sync" type="button" class="pixel-btn pixel-btn-green pixel-btn-sm hidden">
+              🔄 同步試算表
+            </button>
+            <button id="btn-open-log-modal" type="button" class="pixel-btn pixel-btn-sm">
+              📜 日誌 (<span id="ov-log-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact KPI Summary -->
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div>
+              <div class="kpi-label">顯示任務</div>
+              <div id="kpi-total" class="kpi-val">0</div>
+            </div>
+            <span class="kpi-icon">📜</span>
+          </div>
+          <div class="kpi-box">
+            <div>
+              <div class="kpi-label">急件/逾期</div>
+              <div id="kpi-urgent" class="kpi-val" style="color:#dc2626;">0</div>
+            </div>
+            <span class="kpi-icon">🔥</span>
+          </div>
+          <div class="kpi-box">
+            <div>
+              <div class="kpi-label">待拆/待確認</div>
+              <div id="kpi-pending" class="kpi-val" style="color:#b45309;">0</div>
+            </div>
+            <span class="kpi-icon">🕊️</span>
+          </div>
+          <div class="kpi-box">
+            <div>
+              <div class="kpi-label">已完成</div>
+              <div id="kpi-done" class="kpi-val" style="color:#15803d;">0</div>
+            </div>
+            <span class="kpi-icon">⭐</span>
+          </div>
+        </div>
+
+        <!-- Overview Filters -->
+        <div class="overview-filters">
+          <input id="ov-search" type="text" class="pixel-input" placeholder="🔍 搜尋任務事項、指定人、目前進度、下一步或標籤..." />
+          <select id="ov-filter-assignee" class="pixel-select"></select>
+          <select id="ov-filter-status" class="pixel-select">
+            <option value="">全部細項狀態</option>
+            <option value="待指定人拆信">待指定人拆信</option>
+            <option value="待處理">待處理</option>
+            <option value="進行中">進行中</option>
+            <option value="待指定人確認">待指定人確認</option>
+            <option value="已完成">已完成</option>
+            <option value="已擱置">已擱置</option>
+          </select>
+          <select id="ov-filter-tag" class="pixel-select"></select>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="table-wrap">
+          <table class="overview-table">
+            <thead>
+              <tr>
+                <th>指定人</th>
+                <th style="min-width:190px;">任務事項</th>
+                <th>完成限期</th>
+                <th>剩餘日數</th>
+                <th>狀態</th>
+                <th style="min-width:160px;">目前進度</th>
+                <th style="min-width:155px;">下一步指令（給誰做什麼？）</th>
+                <th>分類標籤 #</th>
+                <th style="text-align:center;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="overview-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Ultra-Compact Cards -->
+        <div id="overview-mobile-list" class="mobile-overview-list"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 2: 捲軸看板
+         ======================================================= -->
+    <section id="page-scroll" class="page-section hidden">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2 class="panel-title pixel-font">📜 古風捲軸看板</h2>
+          <div class="kanban-controls">
+            <button type="button" class="pixel-btn pixel-btn-sm" data-scroll-board="scroll-kanban-board" data-dir="-1">◀ 向左捲動</button>
+            <button type="button" class="pixel-btn pixel-btn-sm" data-scroll-board="scroll-kanban-board" data-dir="1">向右捲動 ▶</button>
+          </div>
+        </div>
+        <div class="kanban-hint">
+          💡 左右滑動瀏覽各同事捲軸，也可按捲軸右上角 <strong>◀ / ▶</strong> 左右調換同事看板位置；將書箋<strong>拖曳至其他捲軸</strong>可移交任務（狀態改為「待指定人確認」並寫入日誌）。
+        </div>
+        <div id="scroll-kanban-board" class="scroll-board"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 3: 進階看板
+         ======================================================= -->
+    <section id="page-advanced" class="page-section hidden">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2 class="panel-title pixel-font">📋 進階捲軸看板（完整細節）</h2>
+          <div class="kanban-controls">
+            <button type="button" class="pixel-btn pixel-btn-sm" data-scroll-board="advanced-kanban-board" data-dir="-1">◀ 向左捲動</button>
+            <button type="button" class="pixel-btn pixel-btn-sm" data-scroll-board="advanced-kanban-board" data-dir="1">向右捲動 ▶</button>
+          </div>
+        </div>
+        <div class="overview-filters" style="grid-template-columns: 1.8fr 1fr 1fr;">
+          <input id="adv-search" type="text" class="pixel-input" placeholder="🔍 搜尋任務事項、寄件人、目前進度或下一步指令..." />
+          <select id="adv-filter-status" class="pixel-select">
+            <option value="">全部狀態</option>
+            <option value="待指定人拆信">待指定人拆信</option>
+            <option value="待處理">待處理</option>
+            <option value="進行中">進行中</option>
+            <option value="待指定人確認">待指定人確認</option>
+            <option value="已完成">已完成</option>
+            <option value="已擱置">已擱置</option>
+          </select>
+          <select id="adv-filter-tag" class="pixel-select"></select>
+        </div>
+        <div id="advanced-kanban-board" class="scroll-board"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 4: 飛鴿傳書（寄任務）
+         ======================================================= -->
+    <section id="page-send" class="page-section hidden">
+      <div class="send-layout">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title pixel-font">🕊️ 飛鴿傳書（寄任務）</h2>
+            <button id="btn-back-overview" type="button" class="pixel-btn pixel-btn-sm">← 返回總覽</button>
+          </div>
+
+          <form id="send-task-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="form-sender">
+                  <span>寄件人 <span class="req-star">*</span></span>
+                </label>
+                <select id="form-sender" class="pixel-select" required></select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="form-due">
+                  <span>完成限期 <span class="req-star">*</span></span>
+                  <span id="form-due-preview" class="opt-note"></span>
+                </label>
+                <input id="form-due" type="date" class="pixel-input" required />
+              </div>
+
+              <div class="form-field full">
+                <div class="form-label">
+                  <span>指定人（可多選） <span class="req-star">*</span></span>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button id="btn-assign-self" type="button" class="pixel-btn pixel-btn-sm pixel-btn-gold">📌 寄給自己</button>
+                    <button id="btn-assign-all" type="button" class="pixel-btn pixel-btn-sm">✨ 全選</button>
+                    <button id="btn-assign-clear" type="button" class="pixel-btn pixel-btn-sm">清除</button>
+                  </div>
+                </div>
+                <div id="assignee-chips" class="assignee-chips-wrap"></div>
+                <div class="opt-note" style="margin-top:2px;">
+                  📌 寄給他人預設狀態為「待指定人拆信」；寄給自己預設狀態為「待處理」。
+                </div>
+              </div>
+
+              <div class="form-field full">
+                <label class="form-label" for="form-title">
+                  <span>任務事項 <span class="req-star">*</span></span>
+                </label>
+                <input id="form-title" type="text" class="pixel-input" placeholder="例如：確認 Q4 活動報價單並回傳財務部" required />
+              </div>
+
+              <div class="form-field full">
+                <label class="form-label" for="form-progress">
+                  <span>目前進度</span>
+                  <span class="opt-note">選填，後續可隨時更新</span>
+                </label>
+                <textarea id="form-progress" rows="2" class="pixel-textarea" placeholder="例如：已完成初稿 50%，正等待廠商回覆最終報價..."></textarea>
+              </div>
+
+              <div class="form-field full">
+                <label class="form-label" for="form-next-step">
+                  <span>下一步指令（給誰做什麼？）</span>
+                  <span class="opt-note">選填</span>
+                </label>
+                <textarea id="form-next-step" rows="2" class="pixel-textarea" placeholder="可選填，例如：完成初稿後交由 Yu 覆核..."></textarea>
+              </div>
+
+              <div class="form-field full">
+                <label class="form-label" for="form-tag">
+                  <span>分類標籤 #</span>
+                  <span class="opt-note">點擊下方標籤可快速帶入（可多標籤以空白隔開）</span>
+                </label>
+                <input id="form-tag" type="text" class="pixel-input" placeholder="例如：#企劃 #急件" />
+                <div id="quick-tags-container" class="quick-tags-wrap"></div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="pixel-btn pixel-btn-red pixel-font" style="padding:12px 26px; font-size:1.02rem;">
+                🕊️ 蓋印放飛飛鴿！
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card" style="background:linear-gradient(180deg, #fffdf6 0%, #f4e6c8 100%);">
+          <div class="panel-header">
+            <h3 class="panel-title pixel-font">📮 驛站傳書須知</h3>
+          </div>
+          <ul style="margin:0; padding-left:20px; line-height:1.8; font-size:0.88rem; font-weight:600; color:#3d2f1c;">
+            <li><strong>多選放飛</strong>：可一次勾選多位指定人，系統會為每位指定人各派出一隻白鴿並建立獨立密函。</li>
+            <li><strong>目前進度</strong>：可於寄任務時填寫，或直接在<strong>任務總覽</strong>、<strong>進階看板</strong>點一下「目前進度」欄位快速更新。</li>
+            <li><strong>自動狀態</strong>：寄給他人自動設為「<strong>待指定人拆信</strong>」；寄給自己自動設為「<strong>待處理</strong>」。</li>
+            <li><strong>急件標記</strong>：完成限期在<strong>今明兩日內</strong>（含逾期未完成）之任務，將自動標示急件警示。</li>
+          </ul>
+          <div style="margin-top:14px; padding-top:10px; border-top:2px dashed #cfb78a;">
+            <div style="font-weight:900; font-size:0.86rem; margin-bottom:8px;">⚡ 最近放飛紀錄</div>
+            <div id="recent-sent-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 5: 設定
+         ======================================================= -->
+    <section id="page-settings" class="page-section hidden">
+      <div class="settings-grid">
+        <!-- 同事名冊 -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title pixel-font">👥 同事名冊</h2>
+            <button id="btn-reset-colleague-order" type="button" class="pixel-btn pixel-btn-sm">↺ 預設順序</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input id="new-colleague-input" type="text" class="pixel-input" placeholder="輸入新同事名稱..." />
+            <button id="btn-add-colleague" type="button" class="pixel-btn pixel-btn-green" style="white-space:nowrap;">＋ 新增</button>
+          </div>
+          <div id="settings-colleague-list" class="setting-list"></div>
+        </div>
+
+        <!-- 標籤設定 -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title pixel-font">🏷️ 標籤設定</h2>
+            <span style="font-size:0.78rem; font-weight:700; color:#6b5535;">修改或刪除會同步更新既有任務</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input id="new-tag-input" type="text" class="pixel-input" placeholder="輸入新標籤（自動補 #）..." />
+            <button id="btn-add-tag" type="button" class="pixel-btn pixel-btn-gold" style="white-space:nowrap;">＋ 新增</button>
+          </div>
+          <div id="settings-tag-list" class="setting-list"></div>
+        </div>
+
+        <!-- 8-bit 音效設定 & 雲端連線狀態 -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title pixel-font">🔊 8-bit 音效與雲端連線</h2>
+            <span id="api-mode-badge" class="api-status-badge api-local">💻 本機預覽模式</span>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <span style="font-weight:800;">目前音效狀態：<strong id="sfx-status-label">開啟</strong></span>
+            <button id="btn-toggle-sfx" type="button" class="pixel-btn pixel-btn-gold">🔊 切換音效開關</button>
+          </div>
+          <div style="font-size:0.84rem; font-weight:700; color:#665236; margin-bottom:8px;">🎮 試聽 8-bit 音效：</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button type="button" class="pixel-btn pixel-btn-sm sfx-test-btn" data-sfx="coin">🪙 金幣</button>
+            <button type="button" class="pixel-btn pixel-btn-sm sfx-test-btn" data-sfx="fly">🕊️ 放飛</button>
+            <button type="button" class="pixel-btn pixel-btn-sm sfx-test-btn" data-sfx="pipe">🟢 水管移交</button>
+            <button type="button" class="pixel-btn pixel-btn-sm sfx-test-btn" data-sfx="oneup">⭐ 完成 1-UP</button>
+          </div>
+
+          <div style="padding-top:12px; border-top:2px dashed #d5c29d;">
+            <div style="font-weight:900; font-size:0.84rem; margin-bottom:6px;">☁️ Google 試算表 API 連線</div>
+            <div style="font-size:0.78rem; color:#5c4b32; margin-bottom:8px; word-break:break-all;" id="api-url-display">
+              尚未設定 GAS_API_URL（目前使用瀏覽器本機儲存）
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btn-change-passcode" type="button" class="pixel-btn pixel-btn-sm hidden">🔐 重新輸入通關密語</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 驛站異動日誌 & 資料維護 -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title pixel-font">📜 驛站異動日誌</h2>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btn-settings-clear-log" type="button" class="pixel-btn pixel-btn-sm">🧹 清空日誌</button>
+              <button id="btn-reset-demo-data" type="button" class="pixel-btn pixel-btn-sm pixel-btn-red">↺ 重設範例資料</button>
+            </div>
+          </div>
+          <div id="settings-log-list" class="setting-list" style="max-height:240px;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =======================================================
+       MODAL: EDIT TASK
+       ======================================================= -->
+  <div id="task-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <div class="modal-box">
+      <div class="panel-header">
+        <h3 id="task-modal-title" class="panel-title pixel-font">✉️ 密函詳情與編輯</h3>
+        <button id="btn-close-task-modal" type="button" class="pixel-btn pixel-btn-sm">✕</button>
+      </div>
+      <form id="edit-task-form">
+        <input id="edit-id" type="hidden" />
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="edit-sender">寄件人</label>
+            <select id="edit-sender" class="pixel-select"></select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="edit-assignee">指定人</label>
+            <select id="edit-assignee" class="pixel-select"></select>
+          </div>
+          <div class="form-field full">
+            <label class="form-label" for="edit-title">任務事項</label>
+            <input id="edit-title" type="text" class="pixel-input" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="edit-due">
+              <span>完成限期</span>
+              <span id="edit-due-text" class="opt-note"></span>
+            </label>
+            <input id="edit-due" type="date" class="pixel-input" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="edit-status">狀態</label>
+            <select id="edit-status" class="pixel-select">
+              <option value="待指定人拆信">待指定人拆信</option>
+              <option value="待處理">待處理</option>
+              <option value="進行中">進行中</option>
+              <option value="待指定人確認">待指定人確認</option>
+              <option value="已完成">已完成</option>
+              <option value="已擱置">已擱置</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label class="form-label" for="edit-progress">
+              <span>📈 目前進度</span>
+              <span class="opt-note">輸入項目最新進度說明</span>
+            </label>
+            <textarea id="edit-progress" rows="2" class="pixel-textarea" placeholder="例如：已送出樣稿，待客戶明早確認回覆..."></textarea>
+          </div>
+          <div class="form-field full">
+            <label class="form-label" for="edit-next-step">下一步指令（給誰做什麼？）</label>
+            <textarea id="edit-next-step" rows="2" class="pixel-textarea"></textarea>
+          </div>
+          <div class="form-field full">
+            <label class="form-label" for="edit-tag">分類標籤 #</label>
+            <input id="edit-tag" type="text" class="pixel-input" placeholder="#企劃 #急件" />
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <button id="btn-delete-task" type="button" class="pixel-btn pixel-btn-red">🗑️ 刪除任務</button>
+          <button type="submit" class="pixel-btn pixel-btn-green">💾 儲存變更</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL: TEAM PASSCODE (當後端設定了 TEAM_TOKEN 時自動顯示)
+       ======================================================= -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-box" style="max-width:420px;">
+      <h3 id="auth-modal-title" class="panel-title pixel-font" style="margin-bottom:8px;">🔐 輸入團隊通關密語</h3>
+      <p style="margin:0 0 12px; font-size:0.86rem; font-weight:600; color:#4f3a1c; line-height:1.5;">
+        此飛鴿驛站已啟用保護，請輸入團隊通關密語（輸入一次後手機將自動記住）。
+      </p>
+      <form id="auth-form">
+        <input id="auth-token-input" type="password" class="pixel-input" placeholder="請輸入通關密語..." autocomplete="current-password" required />
+        <div id="auth-error-text" style="color:#dc2626; font-size:0.8rem; font-weight:800; margin-top:6px; min-height:18px;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+          <button type="submit" class="pixel-btn pixel-btn-green">🔓 驗證並載入</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL: TRANSFER LOG VIEWER
+       ======================================================= -->
+  <div id="log-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="log-modal-title">
+    <div class="modal-box" style="max-width:640px;">
+      <div class="panel-header">
+        <h3 id="log-modal-title" class="panel-title pixel-font">📜 驛站異動日誌</h3>
+        <button id="btn-close-log-modal" type="button" class="pixel-btn pixel-btn-sm">✕</button>
+      </div>
+      <div id="modal-log-list" class="setting-list" style="max-height:60vh;"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL: CUSTOM CONFIRM DIALOG
+       ======================================================= -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box" style="max-width:420px;">
+      <h3 id="confirm-title" class="panel-title pixel-font" style="margin-bottom:10px;">確認操作</h3>
+      <p id="confirm-message" style="margin:0 0 18px; line-height:1.6; font-weight:600;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button id="btn-confirm-cancel" type="button" class="pixel-btn">取消</button>
+        <button id="btn-confirm-ok" type="button" class="pixel-btn pixel-btn-red">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       OVERLAY: 90s MARIO 16-BIT PIXEL PIGEON FLIGHT ANIMATION
+       ======================================================= -->
+  <div id="pigeon-overlay" class="pigeon-overlay hidden" aria-live="polite">
+    <div class="pigeon-stage-wrap">
+      <canvas id="pigeon-canvas"></canvas>
+      <div class="pigeon-caption pixel-font">
+        <span id="pigeon-caption-text">🕊️ 飛鴿已啟程，正在飛越雲端傳遞密函！</span>
+        <button id="btn-skip-anim" type="button" class="pixel-btn pixel-btn-sm pixel-btn-gold">跳過動畫 ⏭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         ★ 方案 C 唯一必改設定：
+         請將您部署好的 Google Apps Script 網頁應用程式網址（結尾為 /exec）
+         貼在下方引號內！
+         範例：const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxxxx.../exec';
+         ========================================================= */
+      const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzsqX6Xrhy-WeukEsYA7IS0iLKVdqO7sYBgVDKNfOBAeJ3Jt2z52cq4MDQnpoz-6IDQ/exec';
+
+      /* =========================================================
+         1. CONSTANTS, DEFAULTS & STATE
+         ========================================================= */
+      const STORAGE_KEY = 'pigeon_post_enterprise_v6';
+      const STORAGE_SFX_KEY = 'pigeon_post_sfx_enabled';
+      const STORAGE_TOKEN_KEY = 'pigeon_post_team_token';
+
+      const DEFAULT_COLLEAGUES = ['Maymay', 'Yu', '米', '淘', '順榆', 'NY', '凱'];
+      const DEFAULT_TAGS = ['#急件', '#企劃', '#設計', '#財務', '#行政', '#客戶', '#開發', '#會議'];
+      const WEEKDAYS_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+      const STATUS_LIST = ['待指定人拆信', '待處理', '進行中', '待指定人確認', '已完成', '已擱置'];
+
+      const PRESET_COLLEAGUE_STYLES = {
+        'Maymay': { text: '#be123c', avatarBg: '#be123c', avatarText: '#ffffff', shadow: '' },
+        'Yu':     { text: '#1d4ed8', avatarBg: '#1d4ed8', avatarText: '#ffffff', shadow: '' },
+        '米':     { text: '#15803d', avatarBg: '#15803d', avatarText: '#ffffff', shadow: '' },
+        '淘':     { text: '#c2410c', avatarBg: '#c2410c', avatarText: '#ffffff', shadow: '' },
+        '順榆':   { text: '#7e22ce', avatarBg: '#7e22ce', avatarText: '#ffffff', shadow: '' },
+        'NY':     { text: '#ec4899', avatarBg: '#374151', avatarText: '#f472b6', shadow: '' },
+        '凱':     { text: '#facc15', avatarBg: '#374151', avatarText: '#facc15', shadow: '0 1px 0 #1b1b2f, 1px 0 0 #1b1b2f, -1px 0 0 #1b1b2f, 0 -1px 0 #1b1b2f' }
+      };
+
+      const EXTRA_PALETTE = [
+        { text: '#0f766e', avatarBg: '#0f766e', avatarText: '#ffffff', shadow: '' },
+        { text: '#a21caf', avatarBg: '#a21caf', avatarText: '#ffffff', shadow: '' },
+        { text: '#0369a1', avatarBg: '#0369a1', avatarText: '#ffffff', shadow: '' },
+        { text: '#b45309', avatarBg: '#b45309', avatarText: '#ffffff', shadow: '' },
+        { text: '#4338ca', avatarBg: '#4338ca', avatarText: '#ffffff', shadow: '' }
+      ];
+
+      // 自動偵測執行環境：純 GAS / 方案 C (GitHub Pages + GAS API) / 本機預覽
+      const IS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
+      const ACTIVE_API_URL = (GAS_API_URL || '').trim();
+      const IS_REMOTE = Boolean(IS_GAS || ACTIVE_API_URL);
+
+      let state = { colleagues: [], colleagueColors: {}, tags: [], tasks: [], transferLogs: [] };
+      let currentPage = 'overview';
+      let overviewShowAll = false;
+      let overviewCompFilter = 'all';
+      let selectedAssignees = new Set();
+      let editingTagIndex = -1;
+      let confirmHandler = null;
+      let animFrameId = null;
+      let animFinishCallback = null;
+      let isSyncing = false;
+      let sfxEnabled = (localStorage.getItem(STORAGE_SFX_KEY) !== 'false');
+
+      /* =========================================================
+         2. 8-BIT MARIO WEB AUDIO SYNTHESIZER
+         ========================================================= */
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!sfxEnabled) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = 'square', delay = 0, vol = 0.08) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const start = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(vol, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + duration);
+      }
+
+      const SFX = {
+        click() { playTone(620, 0.05, 'square', 0, 0.05); },
+        coin() {
+          playTone(988, 0.08, 'square', 0, 0.07);
+          playTone(1319, 0.22, 'square', 0.08, 0.07);
+        },
+        pipe() {
+          playTone(392, 0.06, 'square', 0, 0.07);
+          playTone(330, 0.06, 'square', 0.06, 0.07);
+          playTone(262, 0.09, 'square', 0.12, 0.07);
+          playTone(196, 0.14, 'square', 0.20, 0.07);
+        },
+        oneup() {
+          [330, 392, 659, 523, 587, 784].forEach((f, i) => playTone(f, 0.09, 'square', i * 0.08, 0.065));
+        },
+        fly() {
+          [523, 659, 784, 1046, 988, 1046, 1319].forEach((f, i) => playTone(f, 0.09, 'square', i * 0.075, 0.065));
+        }
+      };
+
+      /* =========================================================
+         3. CLOUD BRIDGE (支援方案 C fetch API 與原版 GAS 雙模式)
+         ========================================================= */
+      function getSavedToken() {
+        try { return localStorage.getItem(STORAGE_TOKEN_KEY) || ''; } catch (e) { return ''; }
+      }
+      function saveTeamToken(tk) {
+        try { localStorage.setItem(STORAGE_TOKEN_KEY, tk); } catch (e) {}
+      }
+
+      function openAuthModal(errMsg = '') {
+        document.getElementById('auth-error-text').textContent = errMsg;
+        document.getElementById('auth-token-input').value = getSavedToken();
+        document.getElementById('auth-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('auth-token-input').focus(), 40);
+      }
+
+      function closeAuthModal() {
+        document.getElementById('auth-modal').classList.add('hidden');
+      }
+
+      async function callRemote(fnName, args = []) {
+        if (IS_GAS) {
+          return new Promise((resolve, reject) => {
+            google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(reject)[fnName](...args);
+          });
+        }
+        if (ACTIVE_API_URL) {
+          const resp = await fetch(ACTIVE_API_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: fnName,
+              token: getSavedToken(),
+              args: args
+            })
+          });
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status} 連線錯誤`);
+          }
+          const json = await resp.json();
+          if (!json || !json.ok) {
+            const err = new Error((json && json.error) ? json.error : '試算表同步失敗');
+            if (json && json.code) err.code = json.code;
+            throw err;
+          }
+          return json.data;
+        }
+        return null;
+      }
+
+      function applyServerState(data) {
+        if (!data || typeof data !== 'object') return;
+        state = {
+          colleagues: Array.isArray(data.colleagues) && data.colleagues.length ? data.colleagues : [...DEFAULT_COLLEAGUES],
+          colleagueColors: data.colleagueColors && typeof data.colleagueColors === 'object' ? data.colleagueColors : {},
+          tags: Array.isArray(data.tags) ? data.tags : [...DEFAULT_TAGS],
+          tasks: Array.isArray(data.tasks) ? data.tasks.map(t => ({ ...t, progress: t.progress || '' })) : [],
+          transferLogs: Array.isArray(data.transferLogs) ? data.transferLogs : []
+        };
+      }
+
+      function setSyncButtonBusy(busy) {
+        isSyncing = busy;
+        const btn = document.getElementById('btn-gas-sync');
+        if (!btn) return;
+        btn.disabled = busy;
+        btn.textContent = busy ? '⏳ 同步中...' : '🔄 同步試算表';
+      }
+
+      async function syncWithCloud(fnName, args = [], { silent = false } = {}) {
+        if (!IS_REMOTE) {
+          saveState();
+          return true;
+        }
+        setSyncButtonBusy(true);
+        try {
+          const fresh = await callRemote(fnName, args);
+          if (fresh) {
+            applyServerState(fresh);
+            saveState();
+            renderAll();
+          }
+          if (!silent) showToast('☁️ 已與 Google 試算表同步', 'success');
+          return true;
+        } catch (err) {
+          console.error('Cloud sync error:', err);
+          if (err && err.code === 'UNAUTHORIZED') {
+            openAuthModal(err.message || '請輸入正確的團隊通關密語');
+          } else {
+            showToast('⚠️ 試算表同步失敗：' + (err && err.message ? err.message : '請檢查網路或 API 網址'), 'error');
+          }
+          return false;
+        } finally {
+          setSyncButtonBusy(false);
+        }
+      }
+
+      /* =========================================================
+         4. DATE, URGENCY, MONTH FILTER & COLOR HELPERS
+         ========================================================= */
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      function relDateStr(offsetDays) {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() + offsetDays);
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      }
+
+      function formatTimestamp(dateObj = new Date()) {
+        return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())} ${pad2(dateObj.getHours())}:${pad2(dateObj.getMinutes())}`;
+      }
+
+      function parseYMD(str) {
+        if (!str) return null;
+        const m = String(str).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (!m) return null;
+        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      }
+
+      function formatYMDWeek(ymd) {
+        const d = parseYMD(ymd);
+        if (!d) return ymd || '—';
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} (${WEEKDAYS_ZH[d.getDay()]})`;
+      }
+
+      function formatMDWeek(ymd) {
+        const d = parseYMD(ymd);
+        if (!d) return ymd || '—';
+        return `${pad2(d.getMonth() + 1)}月${pad2(d.getDate())}日(${WEEKDAYS_ZH[d.getDay()]})`;
+      }
+
+      function getDaysDiff(ymd) {
+        const d = parseYMD(ymd);
+        if (!d) return null;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        d.setHours(0, 0, 0, 0);
+        return Math.round((d.getTime() - today.getTime()) / 86400000);
+      }
+
+      function isUrgentTask(task) {
+        if (!task || task.status === '已完成' || task.status === '已擱置') return false;
+        const diff = getDaysDiff(task.dueDate);
+        return diff !== null && diff <= 1;
+      }
+
+      function isDefaultMonthVisible(task) {
+        const d = parseYMD(task && task.dueDate);
+        if (!d) return true;
+        const now = new Date();
+        const curYM = now.getFullYear() * 12 + now.getMonth();
+        const taskYM = d.getFullYear() * 12 + d.getMonth();
+        if (taskYM === curYM) return true;
+        if (taskYM < curYM && task.status !== '已完成') return true;
+        return false;
+      }
+
+      function getRemainingInfo(task) {
+        if (task.status === '已完成') return { text: '已完成', cls: 'rem-done' };
+        const diff = getDaysDiff(task.dueDate);
+        if (diff === null) return { text: '未設限期', cls: 'rem-normal' };
+        if (diff < 0) return { text: `逾期${Math.abs(diff)}天`, cls: 'rem-overdue' };
+        if (diff === 0) return { text: '今日到期', cls: 'rem-urgent' };
+        if (diff === 1) return { text: '剩1天', cls: 'rem-urgent' };
+        return { text: `剩${diff}天`, cls: 'rem-normal' };
+      }
+
+      function getStatusClass(status) {
+        switch (status) {
+          case '待指定人拆信': return 'st-unopened';
+          case '待處理': return 'st-pending';
+          case '進行中': return 'st-progress';
+          case '待指定人確認': return 'st-confirm';
+          case '已完成': return 'st-done';
+          case '已擱置': return 'st-hold';
+          default: return 'st-pending';
+        }
+      }
+
+      function getColleagueStyle(name) {
+        if (!name || name === '—') {
+          return { text: '#6b7280', avatarBg: '#9ca3af', avatarText: '#ffffff', shadow: '' };
+        }
+        if (PRESET_COLLEAGUE_STYLES[name]) return PRESET_COLLEAGUE_STYLES[name];
+        if (state.colleagueColors && state.colleagueColors[name]) {
+          const hex = state.colleagueColors[name];
+          return { text: hex, avatarBg: hex, avatarText: '#ffffff', shadow: '' };
+        }
+        let hash = 0;
+        for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+        const pick = EXTRA_PALETTE[Math.abs(hash) % EXTRA_PALETTE.length];
+        if (state.colleagueColors) state.colleagueColors[name] = pick.text;
+        return pick;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderColleagueBadge(name, large = false) {
+        if (!name || name === '—') {
+          return `<span style="color:#6b7280; font-weight:700;">—</span>`;
+        }
+        const st = getColleagueStyle(name);
+        const initials = escapeHtml(name.length <= 2 ? name : name.slice(0, 2));
+        const shadowCss = st.shadow ? `text-shadow:${st.shadow};` : '';
+        return `
+          <span class="colleague-badge">
+            <span class="colleague-avatar ${large ? 'colleague-avatar-lg' : ''}" style="background:${st.avatarBg}; color:${st.avatarText};">${initials}</span>
+            <span class="colleague-name-text" style="color:${st.text}; ${shadowCss}">${escapeHtml(name)}</span>
+          </span>
+        `;
+      }
+
+      function renderTagPills(tagStr) {
+        if (!tagStr || !tagStr.trim()) return `<span style="color:#a39276;">—</span>`;
+        return tagStr.trim().split(/\s+/).filter(Boolean)
+          .map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('');
+      }
+
+      /* =========================================================
+         5. STORAGE & SEED DEMO DATA
+         ========================================================= */
+      function buildSeedState() {
+        const now = new Date();
+        const prevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 20);
+        const prevYMD = `${prevMonth.getFullYear()}-${pad2(prevMonth.getMonth() + 1)}-${pad2(prevMonth.getDate())}`;
+        const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 15);
+        const nextYMD = `${nextMonth.getFullYear()}-${pad2(nextMonth.getMonth() + 1)}-${pad2(nextMonth.getDate())}`;
+
+        return {
+          colleagues: [...DEFAULT_COLLEAGUES],
+          colleagueColors: {},
+          tags: [...DEFAULT_TAGS],
+          tasks: [
+            {
+              id: 't_seed_1',
+              timestamp: formatTimestamp(),
+              sender: '凱',
+              assignee: 'Maymay',
+              title: '確認本月社群活動主視覺與文案定稿',
+              dueDate: relDateStr(0),
+              status: '進行中',
+              progress: '主視覺已完成 80%，正核對最後兩句文案',
+              tag: '#企劃 #急件',
+              nextStep: '定稿後轉交 Yu 上架排程'
+            },
+            {
+              id: 't_seed_2',
+              timestamp: formatTimestamp(),
+              sender: 'Maymay',
+              assignee: 'Yu',
+              title: '整理客戶提案簡報第二版修訂內容',
+              dueDate: relDateStr(1),
+              status: '待指定人拆信',
+              progress: '',
+              tag: '#客戶 #設計',
+              nextStep: '確認報價頁數據無誤'
+            },
+            {
+              id: 't_seed_3',
+              timestamp: formatTimestamp(),
+              sender: '米',
+              assignee: '米',
+              title: '核對廠商請款單與發票明細',
+              dueDate: relDateStr(14),
+              status: '待處理',
+              progress: '已收回 6 家廠商發票，尚缺印刷廠收據',
+              tag: '#財務',
+              nextStep: '彙整後送交順榆簽核'
+            },
+            {
+              id: 't_seed_4',
+              timestamp: formatTimestamp(),
+              sender: 'Yu',
+              assignee: '淘',
+              title: '更新官網最新產品規格頁切版',
+              dueDate: relDateStr(12),
+              status: '進行中',
+              progress: '桌機版已切好，正調整手機版表格間距',
+              tag: '#開發 #設計',
+              nextStep: '測試手機版瀏覽體驗'
+            },
+            {
+              id: 't_seed_5',
+              timestamp: formatTimestamp(),
+              sender: '凱',
+              assignee: '順榆',
+              title: '安排下週跨部門進度檢討會議室與議程',
+              dueDate: relDateStr(2),
+              status: '待指定人確認',
+              progress: '已預約 B 會議室，議程草案已完成',
+              tag: '#會議 #行政',
+              nextStep: '週五前發出會議邀請'
+            },
+            {
+              id: 't_seed_6',
+              timestamp: formatTimestamp(),
+              sender: 'Maymay',
+              assignee: 'NY',
+              title: '補交上月活動結案追蹤報表（過往未完成）',
+              dueDate: prevYMD,
+              status: '進行中',
+              progress: '正匯整廣告投放後台數據',
+              tag: '#企劃 #急件',
+              nextStep: '補齊 ROI 數據後歸檔'
+            },
+            {
+              id: 't_seed_7',
+              timestamp: formatTimestamp(),
+              sender: 'NY',
+              assignee: '凱',
+              title: '審核年度供應商續約條款',
+              dueDate: relDateStr(4),
+              status: '已完成',
+              progress: '已完成簽核並歸檔法務部',
+              tag: '#行政',
+              nextStep: ''
+            },
+            {
+              id: 't_seed_8',
+              timestamp: formatTimestamp(),
+              sender: '凱',
+              assignee: 'Maymay',
+              title: '下月春季新品預熱檔期規劃（他月預設隱藏）',
+              dueDate: nextYMD,
+              status: '待處理',
+              progress: '',
+              tag: '#企劃',
+              nextStep: '先擬定預算初估'
+            }
+          ],
+          transferLogs: [
+            {
+              id: 'log_seed_1',
+              timestamp: formatTimestamp(),
+              action: '系統初始化',
+              from: '驛站',
+              to: '全體同事',
+              sender: '系統',
+              title: '飛鴿傳書企業任務驛站啟用完成',
+              status: '運作中'
+            }
+          ]
+        };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn('localStorage save skipped:', e);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('pigeon_post_enterprise_v5');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = {
+              colleagues: Array.isArray(parsed.colleagues) && parsed.colleagues.length ? parsed.colleagues : [...DEFAULT_COLLEAGUES],
+              colleagueColors: parsed.colleagueColors || {},
+              tags: Array.isArray(parsed.tags) ? parsed.tags : [...DEFAULT_TAGS],
+              tasks: Array.isArray(parsed.tasks) ? parsed.tasks.map(t => ({ ...t, progress: t.progress || '' })) : [],
+              transferLogs: Array.isArray(parsed.transferLogs) ? parsed.transferLogs : []
+            };
+            return;
+          }
+        } catch (e) {
+          console.warn('Failed to parse saved state:', e);
+        }
+        state = buildSeedState();
+        saveState();
+      }
+
+      function logEvent({ action, from, to, sender, title, status }) {
+        const entry = {
+          id: 'log_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          timestamp: formatTimestamp(),
+          action,
+          from: from || '',
+          to: to || '',
+          sender: sender || '—',
+          title: title || '',
+          status: status || ''
+        };
+        state.transferLogs.unshift(entry);
+        if (state.transferLogs.length > 200) state.transferLogs.length = 200;
+        return entry;
+      }
+
+      /* =========================================================
+         6. UI FEEDBACK: TOAST & MODALS
+         ========================================================= */
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = `toast-msg toast-${type}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      function openConfirm(title, message, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        confirmHandler = onOk;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        confirmHandler = null;
+        document.getElementById('confirm-modal').classList.add('hidden');
+      }
+
+      function openTaskModal(taskId, { focusProgress = false } = {}) {
+        const t = state.tasks.find(x => x.id === taskId);
+        if (!t) return;
+        populateSelects();
+        document.getElementById('edit-id').value = t.id;
+
+        const senderSel = document.getElementById('edit-sender');
+        if (t.sender && !Array.from(senderSel.options).some(o => o.value === t.sender)) {
+          senderSel.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(t.sender)}">${escapeHtml(t.sender)}</option>`);
+        }
+        senderSel.value = t.sender || '—';
+
+        const assigneeSel = document.getElementById('edit-assignee');
+        if (t.assignee && !Array.from(assigneeSel.options).some(o => o.value === t.assignee)) {
+          assigneeSel.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(t.assignee)}">${escapeHtml(t.assignee)}</option>`);
+        }
+        assigneeSel.value = t.assignee || state.colleagues[0] || '';
+
+        document.getElementById('edit-title').value = t.title || '';
+        document.getElementById('edit-due').value = t.dueDate || '';
+        document.getElementById('edit-due-text').textContent = formatYMDWeek(t.dueDate);
+        document.getElementById('edit-status').value = t.status || '待處理';
+        document.getElementById('edit-progress').value = t.progress || '';
+        document.getElementById('edit-next-step').value = t.nextStep || '';
+        document.getElementById('edit-tag').value = t.tag || '';
+        document.getElementById('task-modal').classList.remove('hidden');
+
+        if (focusProgress) {
+          setTimeout(() => {
+            const progEl = document.getElementById('edit-progress');
+            if (progEl) {
+              progEl.focus();
+              progEl.setSelectionRange(progEl.value.length, progEl.value.length);
+            }
+          }, 40);
+        }
+      }
+
+      function closeTaskModal() {
+        document.getElementById('task-modal').classList.add('hidden');
+      }
+
+      function renderLogHtml(logs) {
+        if (!logs || !logs.length) return `<div class="scroll-empty">尚無異動紀錄</div>`;
+        return logs.map(l => `
+          <div class="log-item">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:3px;">
+              <strong>[${escapeHtml(l.action)}] ${escapeHtml(l.title || '—')}</strong>
+              <span style="color:#6b5c43; font-size:0.75rem;">${escapeHtml(l.timestamp)}</span>
+            </div>
+            <div style="color:#4a3b24;">
+              ${l.from ? `原：<strong>${escapeHtml(l.from)}</strong> → ` : ''}新：<strong>${escapeHtml(l.to || '—')}</strong>
+              ｜寄件人：${escapeHtml(l.sender || '—')}
+              ｜備註/狀態：<strong>${escapeHtml(l.status || '—')}</strong>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      /* =========================================================
+         7. NAVIGATION & SELECT POPULATION
+         ========================================================= */
+      function switchPage(pageName) {
+        currentPage = pageName;
+        document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+        const target = document.getElementById(`page-${pageName}`);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.page === pageName);
+        });
+        document.getElementById('btn-hero-send').classList.toggle('active-view', pageName === 'send');
+        renderAll();
+      }
+
+      function populateSelects() {
+        const colOpts = state.colleagues.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+
+        const formSender = document.getElementById('form-sender');
+        const prevSender = formSender.value;
+        formSender.innerHTML = colOpts;
+        if (prevSender && state.colleagues.includes(prevSender)) formSender.value = prevSender;
+
+        const editSender = document.getElementById('edit-sender');
+        const editAssignee = document.getElementById('edit-assignee');
+        editSender.innerHTML = `<option value="—">—（無寄件人）</option>` + colOpts;
+        editAssignee.innerHTML = colOpts;
+
+        const ovAss = document.getElementById('ov-filter-assignee');
+        const prevOvAss = ovAss.value;
+        ovAss.innerHTML = `<option value="">全部指定人</option>` + colOpts;
+        if (prevOvAss) ovAss.value = prevOvAss;
+
+        const tagOpts = `<option value="">全部標籤</option>` +
+          state.tags.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        ['ov-filter-tag', 'adv-filter-tag'].forEach(id => {
+          const el = document.getElementById(id);
+          const prev = el.value;
+          el.innerHTML = tagOpts;
+          if (prev && state.tags.includes(prev)) el.value = prev;
+        });
+      }
+
+      function renderAssigneeChips() {
+        const wrap = document.getElementById('assignee-chips');
+        if (!wrap) return;
+        Array.from(selectedAssignees).forEach(c => {
+          if (!state.colleagues.includes(c)) selectedAssignees.delete(c);
+        });
+        wrap.innerHTML = state.colleagues.map(c => {
+          const sel = selectedAssignees.has(c);
+          return `
+            <button type="button" class="assignee-chip ${sel ? 'selected' : ''}" data-assignee="${escapeHtml(c)}">
+              <span>${sel ? '☑️' : '⬜'}</span>
+              ${renderColleagueBadge(c)}
+            </button>
+          `;
+        }).join('');
+
+        wrap.querySelectorAll('.assignee-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.dataset.assignee;
+            if (selectedAssignees.has(name)) selectedAssignees.delete(name);
+            else selectedAssignees.add(name);
+            SFX.click();
+            renderAssigneeChips();
+          });
+        });
+      }
+
+      function renderQuickTags() {
+        const wrap = document.getElementById('quick-tags-container');
+        if (!wrap) return;
+        wrap.innerHTML = state.tags.map(t => `
+          <button type="button" class="quick-tag-btn" data-qtag="${escapeHtml(t)}">${escapeHtml(t)}</button>
+        `).join('');
+        wrap.querySelectorAll('.quick-tag-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tg = btn.dataset.qtag;
+            const inp = document.getElementById('form-tag');
+            const cur = inp.value.trim().split(/\s+/).filter(Boolean);
+            if (!cur.includes(tg)) cur.push(tg);
+            inp.value = cur.join(' ');
+            SFX.click();
+          });
+        });
+      }
+
+      function renderRecentSent() {
+        const wrap = document.getElementById('recent-sent-list');
+        if (!wrap) return;
+        const recent = state.tasks.slice(0, 4);
+        if (!recent.length) {
+          wrap.innerHTML = `<div style="font-size:0.82rem; color:#8d7858;">尚無放飛任務</div>`;
+          return;
+        }
+        wrap.innerHTML = recent.map(t => `
+          <div style="background:#fff; border:2px solid #d5c29d; border-radius:8px; padding:6px 8px; font-size:0.8rem;">
+            <div style="font-weight:800; margin-bottom:2px;">${escapeHtml(t.title)}</div>
+            <div style="color:#655339;">${escapeHtml(t.sender)} → ${escapeHtml(t.assignee)}｜${escapeHtml(formatYMDWeek(t.dueDate))}</div>
+          </div>
+        `).join('');
+      }
+
+      /* =========================================================
+         8. STATUS INLINE UPDATE, COLUMN MOVE & DRAG-AND-DROP
+         ========================================================= */
+      function buildStatusSelectHtml(task) {
+        const cls = getStatusClass(task.status);
+        const opts = STATUS_LIST.map(s =>
+          `<option value="${escapeHtml(s)}" ${task.status === s ? 'selected' : ''}>${escapeHtml(s)}</option>`
+        ).join('');
+        return `<select class="status-select ${cls}" data-inline-status="${escapeHtml(task.id)}" aria-label="更改任務狀態">${opts}</select>`;
+      }
+
+      function handleInlineStatusChange(taskId, newStatus) {
+        const t = state.tasks.find(x => x.id === taskId);
+        if (!t || t.status === newStatus) return;
+        const prev = t.status;
+        t.status = newStatus;
+        if (newStatus === '已完成') SFX.oneup();
+        else SFX.coin();
+        const logEntry = logEvent({
+          action: '狀態更新',
+          from: t.assignee,
+          to: t.assignee,
+          sender: t.sender,
+          title: t.title,
+          status: `${prev} → ${newStatus}`
+        });
+        saveState();
+        renderAll();
+        showToast(`狀態已更新為「${newStatus}」`, 'success');
+        if (IS_REMOTE) syncWithCloud('updateTask', [t, logEntry], { silent: true });
+      }
+
+      function moveColleagueOrder(index, dir) {
+        const target = index + dir;
+        if (target < 0 || target >= state.colleagues.length) return;
+        [state.colleagues[index], state.colleagues[target]] = [state.colleagues[target], state.colleagues[index]];
+        SFX.click();
+        saveState();
+        renderAll();
+        if (IS_REMOTE) syncWithCloud('saveColleagues', [state.colleagues, state.colleagueColors], { silent: true });
+      }
+
+      function bindKanbanInteractions(container) {
+        let draggedTaskId = null;
+
+        container.addEventListener('dragover', (e) => {
+          const rect = container.getBoundingClientRect();
+          const edge = 70;
+          if (e.clientX - rect.left < edge) container.scrollLeft -= 14;
+          else if (rect.right - e.clientX < edge) container.scrollLeft += 14;
+        });
+
+        container.querySelectorAll('.col-move-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            moveColleagueOrder(Number(btn.dataset.colIdx), Number(btn.dataset.moveDir));
+          });
+        });
+
+        container.querySelectorAll('[data-edit-progress]').forEach(el => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openTaskModal(el.dataset.editProgress, { focusProgress: true });
+          });
+        });
+
+        container.querySelectorAll('.slip-card').forEach(card => {
+          card.addEventListener('dragstart', (e) => {
+            draggedTaskId = card.dataset.taskId;
+            card.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', draggedTaskId);
+          });
+          card.addEventListener('dragend', () => {
+            card.classList.remove('dragging');
+            container.querySelectorAll('.scroll-column').forEach(col => col.classList.remove('drag-over'));
+          });
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('select, button, [data-edit-progress]')) return;
+            openTaskModal(card.dataset.taskId);
+          });
+        });
+
+        container.querySelectorAll('.scroll-column').forEach(col => {
+          col.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            col.classList.add('drag-over');
+          });
+          col.addEventListener('dragleave', (e) => {
+            if (!col.contains(e.relatedTarget)) col.classList.remove('drag-over');
+          });
+          col.addEventListener('drop', (e) => {
+            e.preventDefault();
+            col.classList.remove('drag-over');
+            const taskId = e.dataTransfer.getData('text/plain') || draggedTaskId;
+            const targetCol = col.dataset.colleague;
+            if (!taskId || !targetCol) return;
+            const t = state.tasks.find(x => x.id === taskId);
+            if (!t || t.assignee === targetCol) return;
+
+            const fromCol = t.assignee;
+            t.assignee = targetCol;
+            t.sender = '—';
+            t.status = '待指定人確認';
+
+            SFX.pipe();
+            const logEntry = logEvent({
+              action: '看板拖曳移交',
+              from: fromCol,
+              to: targetCol,
+              sender: '—',
+              title: t.title,
+              status: '待指定人確認'
+            });
+            saveState();
+            renderAll();
+            showToast(`🟢 已將任務從「${fromCol}」移交給「${targetCol}」（待指定人確認）`, 'info');
+            if (IS_REMOTE) syncWithCloud('updateTask', [t, logEntry], { silent: true });
+          });
+        });
+
+        container.querySelectorAll('[data-inline-status]').forEach(sel => {
+          sel.addEventListener('click', e => e.stopPropagation());
+          sel.addEventListener('change', (e) => {
+            e.stopPropagation();
+            handleInlineStatusChange(sel.dataset.inlineStatus, sel.value);
+          });
+        });
+      }
+
+      /* =========================================================
+         9. RENDER PAGE 1: 任務總覽
+         ========================================================= */
+      function renderOverview() {
+        document.getElementById('btn-scope-current').classList.toggle('active', !overviewShowAll);
+        document.getElementById('btn-scope-all').classList.toggle('active', overviewShowAll);
+        document.getElementById('btn-comp-all').classList.toggle('active', overviewCompFilter === 'all');
+        document.getElementById('btn-comp-undone').classList.toggle('active', overviewCompFilter === 'undone');
+        document.getElementById('btn-comp-done').classList.toggle('active', overviewCompFilter === 'done');
+        document.getElementById('ov-log-count').textContent = state.transferLogs.length;
+
+        const baseTasks = overviewShowAll ? state.tasks : state.tasks.filter(isDefaultMonthVisible);
+
+        document.getElementById('kpi-total').textContent = baseTasks.length;
+        document.getElementById('kpi-urgent').textContent = baseTasks.filter(isUrgentTask).length;
+        document.getElementById('kpi-pending').textContent = baseTasks.filter(t => t.status === '待指定人拆信' || t.status === '待指定人確認').length;
+        document.getElementById('kpi-done').textContent = baseTasks.filter(t => t.status === '已完成').length;
+
+        const q = (document.getElementById('ov-search').value || '').trim().toLowerCase();
+        const fAss = document.getElementById('ov-filter-assignee').value;
+        const fSt = document.getElementById('ov-filter-status').value;
+        const fTag = document.getElementById('ov-filter-tag').value;
+
+        const filtered = baseTasks.filter(t => {
+          if (overviewCompFilter === 'done' && t.status !== '已完成') return false;
+          if (overviewCompFilter === 'undone' && t.status === '已完成') return false;
+          if (fAss && t.assignee !== fAss) return false;
+          if (fSt && t.status !== fSt) return false;
+          if (fTag && !(t.tag || '').split(/\s+/).includes(fTag)) return false;
+          if (q) {
+            const hay = `${t.title} ${t.assignee} ${t.progress || ''} ${t.nextStep} ${t.tag}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const tbody = document.getElementById('overview-tbody');
+        const mList = document.getElementById('overview-mobile-list');
+
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:26px; color:#8d7858; font-weight:800;">🕊️ 目前沒有符合條件的任務</td></tr>`;
+          mList.innerHTML = `<div class="scroll-empty">🕊️ 目前沒有符合條件的任務</div>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(t => {
+          const urgent = isUrgentTask(t);
+          const rem = getRemainingInfo(t);
+          const urgentBadge = urgent ? `<span class="urgent-badge-blink">急</span>` : '';
+          const progText = (t.progress || '').trim();
+          const progBtn = progText
+            ? `<button type="button" class="progress-trigger" data-edit-progress="${escapeHtml(t.id)}" title="點擊更新目前進度">📈 ${escapeHtml(progText)}</button>`
+            : `<button type="button" class="progress-trigger is-empty" data-edit-progress="${escapeHtml(t.id)}" title="點擊填寫目前進度">＋ 填寫進度</button>`;
+          return `
+            <tr>
+              <td>${renderColleagueBadge(t.assignee)}</td>
+              <td style="font-weight:800;">
+                ${urgentBadge}<span>${escapeHtml(t.title)}</span>
+              </td>
+              <td style="white-space:nowrap; font-weight:700;">${escapeHtml(formatMDWeek(t.dueDate))}</td>
+              <td><span class="rem-pill ${rem.cls}">${escapeHtml(rem.text)}</span></td>
+              <td>${buildStatusSelectHtml(t)}</td>
+              <td>${progBtn}</td>
+              <td style="font-size:0.82rem; color:#4b3d28;">${t.nextStep ? escapeHtml(t.nextStep) : '<span style="color:#a39276;">—</span>'}</td>
+              <td>${renderTagPills(t.tag)}</td>
+              <td style="text-align:center;">
+                <button type="button" class="pixel-btn pixel-btn-xs" data-edit-task="${escapeHtml(t.id)}">✏️</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        mList.innerHTML = filtered.map(t => {
+          const urgent = isUrgentTask(t);
+          const rem = getRemainingInfo(t);
+          const urgentBadge = urgent ? `<span class="urgent-badge-blink">急</span>` : '';
+          const progText = (t.progress || '').trim();
+          return `
+            <div class="m-task-card">
+              <div class="m-task-row-top">
+                <div class="m-assignee-box">
+                  <span class="m-assignee-label">指定人</span>
+                  ${renderColleagueBadge(t.assignee)}
+                </div>
+                <button type="button" class="pixel-btn pixel-btn-xs" data-edit-task="${escapeHtml(t.id)}" aria-label="編輯任務">✏️</button>
+              </div>
+              <div class="m-task-title">${urgentBadge}${escapeHtml(t.title)}</div>
+              <div class="m-task-meta">
+                <div class="m-due-group">
+                  <span class="m-due-text">${escapeHtml(formatMDWeek(t.dueDate))}</span>
+                  <span class="rem-pill ${rem.cls}">${escapeHtml(rem.text)}</span>
+                </div>
+                <div class="m-status-wrap">${buildStatusSelectHtml(t)}</div>
+              </div>
+              <div class="m-task-progress">
+                <button type="button" class="progress-trigger ${progText ? '' : 'is-empty'}" data-edit-progress="${escapeHtml(t.id)}">
+                  ${progText ? `📈 進度：${escapeHtml(progText)}` : '📈 目前進度：點此填寫...'}
+                </button>
+              </div>
+              ${(t.nextStep || t.tag) ? `
+                <div class="m-task-extra">
+                  ${t.nextStep ? `<span>👉 ${escapeHtml(t.nextStep)}</span>` : ''}
+                  ${t.tag ? `<span>${renderTagPills(t.tag)}</span>` : ''}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('#page-overview [data-inline-status]').forEach(sel => {
+          sel.addEventListener('change', () => handleInlineStatusChange(sel.dataset.inlineStatus, sel.value));
+        });
+        document.querySelectorAll('#page-overview [data-edit-task]').forEach(btn => {
+          btn.addEventListener('click', () => openTaskModal(btn.dataset.editTask));
+        });
+        document.querySelectorAll('#page-overview [data-edit-progress]').forEach(btn => {
+          btn.addEventListener('click', () => openTaskModal(btn.dataset.editProgress, { focusProgress: true }));
+        });
+      }
+
+      /* =========================================================
+         10. RENDER PAGE 2: 捲軸看板
+         ========================================================= */
+      function renderScrollKanban() {
+        const board = document.getElementById('scroll-kanban-board');
+        const prevScrollLeft = board.scrollLeft;
+        const visibleTasks = state.tasks.filter(isDefaultMonthVisible);
+
+        board.innerHTML = state.colleagues.map((col, idx) => {
+          const colTasks = visibleTasks.filter(t => t.assignee === col);
+          const cardsHtml = colTasks.length ? colTasks.map(t => {
+            const urgent = isUrgentTask(t);
+            const rem = getRemainingInfo(t);
+            return `
+              <div class="slip-card ${urgent ? 'is-urgent' : ''}" draggable="true" data-task-id="${escapeHtml(t.id)}">
+                <div class="slip-title">
+                  ${urgent ? '<span class="urgent-badge-blink">急</span>' : ''}${escapeHtml(t.title)}
+                </div>
+                <div class="slip-meta">
+                  <span>📅 ${escapeHtml(formatYMDWeek(t.dueDate))}</span>
+                  <span style="font-weight:800;">${escapeHtml(rem.text)}</span>
+                </div>
+                <div class="slip-meta" style="margin-top:4px;">
+                  <span style="font-size:0.74rem; font-weight:800;">狀態：${escapeHtml(t.status)}</span>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div class="scroll-empty">捲軸暫無任務</div>`;
+
+          return `
+            <div class="scroll-column" data-colleague="${escapeHtml(col)}">
+              <div class="scroll-roller"></div>
+              <div class="scroll-body">
+                <div class="scroll-header">
+                  ${renderColleagueBadge(col, true)}
+                  <div class="scroll-header-right">
+                    <button type="button" class="col-move-btn" data-col-idx="${idx}" data-move-dir="-1" title="向左移位" ${idx === 0 ? 'disabled' : ''}>◀</button>
+                    <button type="button" class="col-move-btn" data-col-idx="${idx}" data-move-dir="1" title="向右移位" ${idx === state.colleagues.length - 1 ? 'disabled' : ''}>▶</button>
+                    <span class="scroll-seal">${colTasks.length}</span>
+                  </div>
+                </div>
+                <div class="scroll-cards">${cardsHtml}</div>
+              </div>
+              <div class="scroll-roller"></div>
+            </div>
+          `;
+        }).join('');
+
+        board.scrollLeft = prevScrollLeft;
+        bindKanbanInteractions(board);
+      }
+
+      /* =========================================================
+         11. RENDER PAGE 3: 進階看板
+         ========================================================= */
+      function renderAdvancedKanban() {
+        const board = document.getElementById('advanced-kanban-board');
+        const prevScrollLeft = board.scrollLeft;
+        const q = (document.getElementById('adv-search').value || '').trim().toLowerCase();
+        const fSt = document.getElementById('adv-filter-status').value;
+        const fTag = document.getElementById('adv-filter-tag').value;
+
+        const visibleTasks = state.tasks.filter(isDefaultMonthVisible).filter(t => {
+          if (fSt && t.status !== fSt) return false;
+          if (fTag && !(t.tag || '').split(/\s+/).includes(fTag)) return false;
+          if (q) {
+            const hay = `${t.title} ${t.sender} ${t.assignee} ${t.progress || ''} ${t.nextStep} ${t.tag}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        board.innerHTML = state.colleagues.map((col, idx) => {
+          const colTasks = visibleTasks.filter(t => t.assignee === col);
+          const cardsHtml = colTasks.length ? colTasks.map(t => {
+            const urgent = isUrgentTask(t);
+            const rem = getRemainingInfo(t);
+            const progText = (t.progress || '').trim();
+            return `
+              <div class="slip-card ${urgent ? 'is-urgent' : ''}" draggable="true" data-task-id="${escapeHtml(t.id)}">
+                <div class="slip-title">
+                  ${urgent ? '<span class="urgent-badge-blink">急</span>' : ''}${escapeHtml(t.title)}
+                </div>
+                <div class="slip-meta">
+                  <span>📅 ${escapeHtml(formatYMDWeek(t.dueDate))}</span>
+                  <span class="rem-pill ${rem.cls}">${escapeHtml(rem.text)}</span>
+                </div>
+                <div class="slip-detail-box">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                    <span>寄件人：${renderColleagueBadge(t.sender)}</span>
+                    ${buildStatusSelectHtml(t)}
+                  </div>
+                  <div class="slip-progress-box ${progText ? '' : 'is-empty'}" data-edit-progress="${escapeHtml(t.id)}" title="點擊更新目前進度">
+                    📈 目前進度：${progText ? escapeHtml(progText) : '點此填寫進度...'}
+                  </div>
+                  <div>👉 下一步：<strong>${t.nextStep ? escapeHtml(t.nextStep) : '—'}</strong></div>
+                  <div>🏷️ 標籤：${renderTagPills(t.tag)}</div>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div class="scroll-empty">無符合條件的任務</div>`;
+
+          return `
+            <div class="scroll-column" data-colleague="${escapeHtml(col)}">
+              <div class="scroll-roller"></div>
+              <div class="scroll-body">
+                <div class="scroll-header">
+                  ${renderColleagueBadge(col, true)}
+                  <div class="scroll-header-right">
+                    <button type="button" class="col-move-btn" data-col-idx="${idx}" data-move-dir="-1" title="向左移位" ${idx === 0 ? 'disabled' : ''}>◀</button>
+                    <button type="button" class="col-move-btn" data-col-idx="${idx}" data-move-dir="1" title="向右移位" ${idx === state.colleagues.length - 1 ? 'disabled' : ''}>▶</button>
+                    <span class="scroll-seal">${colTasks.length}</span>
+                  </div>
+                </div>
+                <div class="scroll-cards">${cardsHtml}</div>
+              </div>
+              <div class="scroll-roller"></div>
+            </div>
+          `;
+        }).join('');
+
+        board.scrollLeft = prevScrollLeft;
+        bindKanbanInteractions(board);
+      }
+
+      /* =========================================================
+         12. RENDER PAGE 5: 設定
+         ========================================================= */
+      function renderSettings() {
+        const colList = document.getElementById('settings-colleague-list');
+        colList.innerHTML = state.colleagues.map((name, i) => `
+          <div class="setting-row">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:0.78rem; font-weight:900; color:#8c7754; min-width:20px;">#${i + 1}</span>
+              ${renderColleagueBadge(name, true)}
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="pixel-btn pixel-btn-sm" data-up="${i}" ${i === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="pixel-btn pixel-btn-sm" data-down="${i}" ${i === state.colleagues.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="pixel-btn pixel-btn-sm pixel-btn-red" data-del-col="${escapeHtml(name)}">刪除</button>
+            </div>
+          </div>
+        `).join('');
+
+        colList.querySelectorAll('[data-up]').forEach(btn => {
+          btn.addEventListener('click', () => moveColleagueOrder(Number(btn.dataset.up), -1));
+        });
+        colList.querySelectorAll('[data-down]').forEach(btn => {
+          btn.addEventListener('click', () => moveColleagueOrder(Number(btn.dataset.down), 1));
+        });
+        colList.querySelectorAll('[data-del-col]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.dataset.delCol;
+            if (state.colleagues.length <= 1) return showToast('至少需保留一位同事！', 'error');
+            openConfirm('移除同事', `確定要從同事名冊移除「${name}」嗎？`, () => {
+              state.colleagues = state.colleagues.filter(x => x !== name);
+              saveState(); renderAll(); showToast(`已移除「${name}」`, 'info');
+              if (IS_REMOTE) syncWithCloud('saveColleagues', [state.colleagues, state.colleagueColors], { silent: true });
+            });
+          });
+        });
+
+        const tagList = document.getElementById('settings-tag-list');
+        if (!state.tags.length) {
+          tagList.innerHTML = `<div class="scroll-empty">尚無標籤，請由上方新增</div>`;
+        } else {
+          tagList.innerHTML = state.tags.map((tag, idx) => {
+            if (editingTagIndex === idx) {
+              return `
+                <div class="setting-row">
+                  <input type="text" class="pixel-input" id="edit-tag-inline-input" value="${escapeHtml(tag)}" style="padding:5px 9px;" />
+                  <div style="display:flex; gap:5px; flex-shrink:0;">
+                    <button type="button" class="pixel-btn pixel-btn-sm pixel-btn-green" data-save-tag="${idx}">儲存</button>
+                    <button type="button" class="pixel-btn pixel-btn-sm" data-cancel-tag="1">取消</button>
+                  </div>
+                </div>
+              `;
+            }
+            return `
+              <div class="setting-row">
+                <span class="tag-pill" style="font-size:0.86rem; padding:3px 11px;">${escapeHtml(tag)}</span>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="pixel-btn pixel-btn-sm" data-edit-tag="${idx}">✏️ 修改</button>
+                  <button type="button" class="pixel-btn pixel-btn-sm pixel-btn-red" data-del-tag="${idx}">刪除</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        tagList.querySelectorAll('[data-edit-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            editingTagIndex = Number(btn.dataset.editTag);
+            renderSettings();
+            const inp = document.getElementById('edit-tag-inline-input');
+            if (inp) inp.focus();
+          });
+        });
+        tagList.querySelectorAll('[data-cancel-tag]').forEach(btn => {
+          btn.addEventListener('click', () => { editingTagIndex = -1; renderSettings(); });
+        });
+        tagList.querySelectorAll('[data-save-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.saveTag);
+            const inp = document.getElementById('edit-tag-inline-input');
+            let newTag = (inp ? inp.value : '').trim();
+            if (!newTag) return showToast('標籤名稱不可為空！', 'error');
+            if (!newTag.startsWith('#')) newTag = '#' + newTag;
+            const oldTag = state.tags[idx];
+            if (newTag !== oldTag && state.tags.includes(newTag)) return showToast('該標籤已存在！', 'error');
+            state.tags[idx] = newTag;
+            state.tasks.forEach(t => {
+              if (t.tag) t.tag = t.tag.split(/\s+/).map(x => (x === oldTag ? newTag : x)).join(' ');
+            });
+            editingTagIndex = -1;
+            SFX.coin(); saveState(); renderAll();
+            showToast(`標籤已更新為「${newTag}」`, 'success');
+            if (IS_REMOTE) syncWithCloud('saveTags', [state.tags, oldTag, newTag, false], { silent: true });
+          });
+        });
+        tagList.querySelectorAll('[data-del-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.delTag);
+            const targetTag = state.tags[idx];
+            openConfirm('刪除標籤', `確定要刪除標籤「${targetTag}」嗎？（已套用此標籤的任務將同步移除該標籤）`, () => {
+              state.tags.splice(idx, 1);
+              state.tasks.forEach(t => {
+                if (t.tag) t.tag = t.tag.split(/\s+/).filter(x => x !== targetTag).join(' ');
+              });
+              editingTagIndex = -1;
+              saveState(); renderAll();
+              showToast(`已刪除標籤「${targetTag}」`, 'info');
+              if (IS_REMOTE) syncWithCloud('saveTags', [state.tags, targetTag, '', true], { silent: true });
+            });
+          });
+        });
+
+        document.getElementById('sfx-status-label').textContent = sfxEnabled ? '🔊 開啟' : '🔇 靜音';
+        document.getElementById('settings-log-list').innerHTML = renderLogHtml(state.transferLogs.slice(0, 30));
+
+        const badge = document.getElementById('api-mode-badge');
+        const urlDisplay = document.getElementById('api-url-display');
+        const passBtn = document.getElementById('btn-change-passcode');
+        if (ACTIVE_API_URL) {
+          badge.className = 'api-status-badge api-ok';
+          badge.textContent = '☁️ 方案 C 雲端同步中';
+          urlDisplay.textContent = `已連線至：${ACTIVE_API_URL}`;
+          passBtn.classList.remove('hidden');
+        } else if (IS_GAS) {
+          badge.className = 'api-status-badge api-ok';
+          badge.textContent = '☁️ GAS 內建同步中';
+          urlDisplay.textContent = '目前於 Google Apps Script 環境執行';
+          passBtn.classList.add('hidden');
+        } else {
+          badge.className = 'api-status-badge api-local';
+          badge.textContent = '💻 本機預覽模式';
+          urlDisplay.textContent = '尚未填入 GAS_API_URL（部署方案 C 時請將 /exec 網址貼入 index.html 內的 GAS_API_URL）';
+          passBtn.classList.add('hidden');
+        }
+      }
+
+      /* =========================================================
+         13. 90s MARIO 16-BIT PIXEL PIGEON FLIGHT ANIMATION
+         ========================================================= */
+      function playPigeonAnimation(sender, assignees, onComplete) {
+        const overlay = document.getElementById('pigeon-overlay');
+        const canvas = document.getElementById('pigeon-canvas');
+        const ctx = canvas.getContext('2d');
+        const caption = document.getElementById('pigeon-caption-text');
+
+        overlay.classList.remove('hidden');
+        animFinishCallback = onComplete;
+        SFX.fly();
+
+        const targetStr = assignees.length > 3
+          ? `${assignees.slice(0, 3).join('、')} 等 ${assignees.length} 位同事`
+          : assignees.join('、');
+        caption.textContent = `🕊️ ${sender} 放飛 ${assignees.length} 隻白鴿 → ${targetStr}！`;
+
+        const W = 240;
+        const H = 120;
+        canvas.width = W;
+        canvas.height = H;
+        ctx.imageSmoothingEnabled = false;
+
+        const pigeons = assignees.slice(0, 7).map((name, i) => ({
+          name,
+          x: -24 - i * 24,
+          y: 34 + (i % 3) * 18,
+          speed: 1.7 + (i % 2) * 0.25,
+          phase: i * 1.4
+        }));
+
+        const sparkles = [];
+        let frame = 0;
+        const maxFrames = 185;
+
+        function drawPixelPigeon(x, y, flapUp) {
+          const px = Math.round(x);
+          const py = Math.round(y);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(px + 2, py + 4, 10, 5);
+          ctx.fillRect(px + 10, py + 2, 4, 4);
+          ctx.fillStyle = '#dbeafe';
+          ctx.fillRect(px + 3, py + 7, 8, 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(px, py + 5, 3, 3);
+          ctx.fillStyle = '#1b1b2f';
+          ctx.fillRect(px + 12, py + 3, 1, 1);
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(px + 14, py + 3, 2, 2);
+          ctx.fillStyle = '#ffffff';
+          if (flapUp) {
+            ctx.fillRect(px + 4, py, 5, 4);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(px + 5, py + 2, 3, 2);
+          } else {
+            ctx.fillRect(px + 4, py + 7, 5, 4);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(px + 5, py + 8, 3, 2);
+          }
+          ctx.fillStyle = '#fde68a';
+          ctx.fillRect(px + 6, py + 9, 5, 2);
+          ctx.fillStyle = '#dc2626';
+          ctx.fillRect(px + 8, py + 9, 1, 2);
+        }
+
+        function drawScene() {
+          frame++;
+          const scrollX = frame * 1.2;
+
+          ctx.fillStyle = '#5c94fc';
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.fillStyle = '#ffffff';
+          for (let i = 0; i < 4; i++) {
+            const cx = ((i * 80 - scrollX * 0.4) % (W + 60) + (W + 60)) % (W + 60) - 30;
+            const cy = 14 + (i % 2) * 14;
+            ctx.fillRect(Math.round(cx), cy, 24, 8);
+            ctx.fillRect(Math.round(cx) + 4, cy - 4, 14, 5);
+          }
+
+          ctx.fillStyle = '#00a800';
+          for (let i = 0; i < 3; i++) {
+            const hx = ((i * 110 - scrollX * 0.65) % (W + 100) + (W + 100)) % (W + 100) - 50;
+            ctx.fillRect(Math.round(hx), H - 30, 44, 16);
+            ctx.fillRect(Math.round(hx) + 8, H - 38, 28, 10);
+            ctx.fillRect(Math.round(hx) + 15, H - 43, 14, 6);
+          }
+
+          const pipeX = ((180 - scrollX) % (W + 80) + (W + 80)) % (W + 80) - 30;
+          ctx.fillStyle = '#00c800';
+          ctx.fillRect(Math.round(pipeX), H - 36, 18, 22);
+          ctx.fillRect(Math.round(pipeX) - 2, H - 42, 22, 7);
+          ctx.fillStyle = '#7cff7c';
+          ctx.fillRect(Math.round(pipeX) + 2, H - 35, 3, 20);
+
+          ctx.fillStyle = '#b91c1c';
+          ctx.fillRect(W - 36, H - 56, 32, 6);
+          ctx.fillRect(W - 32, H - 62, 24, 6);
+          ctx.fillStyle = '#fcf5e5';
+          ctx.fillRect(W - 30, H - 50, 20, 36);
+          ctx.fillStyle = '#5c3317';
+          ctx.fillRect(W - 23, H - 30, 6, 16);
+
+          ctx.fillStyle = '#c84c0c';
+          ctx.fillRect(0, H - 14, W, 14);
+          ctx.fillStyle = '#882c00';
+          for (let gx = -Math.round(scrollX % 16); gx < W; gx += 16) {
+            ctx.fillRect(gx, H - 14, 1, 14);
+            ctx.fillRect(gx, H - 7, 16, 1);
+          }
+
+          if (frame % 4 === 0 && pigeons.length) {
+            const p = pigeons[frame % pigeons.length];
+            sparkles.push({ x: p.x, y: p.y + 6, life: 18 });
+          }
+          for (let i = sparkles.length - 1; i >= 0; i--) {
+            const s = sparkles[i];
+            ctx.fillStyle = s.life > 9 ? '#fbd000' : '#ffffff';
+            ctx.fillRect(Math.round(s.x), Math.round(s.y), 2, 2);
+            s.x -= 0.7;
+            s.life--;
+            if (s.life <= 0) sparkles.splice(i, 1);
+          }
+
+          let allOff = true;
+          pigeons.forEach(p => {
+            p.x += p.speed;
+            const bobY = p.y + Math.sin((frame + p.phase * 10) * 0.14) * 5;
+            const flapUp = Math.floor((frame + p.phase * 5) / 6) % 2 === 0;
+            drawPixelPigeon(p.x, bobY, flapUp);
+            if (p.x < W + 24) allOff = false;
+          });
+
+          if (frame >= maxFrames || allOff) {
+            finishPigeonAnimation();
+            return;
+          }
+          animFrameId = requestAnimationFrame(drawScene);
+        }
+
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        animFrameId = requestAnimationFrame(drawScene);
+      }
+
+      function finishPigeonAnimation() {
+        if (animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+        document.getElementById('pigeon-overlay').classList.add('hidden');
+        if (typeof animFinishCallback === 'function') {
+          const cb = animFinishCallback;
+          animFinishCallback = null;
+          cb();
+        }
+      }
+
+      /* =========================================================
+         14. MASTER RENDER & INIT
+         ========================================================= */
+      function renderAll() {
+        populateSelects();
+        renderAssigneeChips();
+        renderQuickTags();
+        renderRecentSent();
+        renderOverview();
+        renderScrollKanban();
+        renderAdvancedKanban();
+        renderSettings();
+      }
+
+      function updateDuePreview() {
+        const val = document.getElementById('form-due').value;
+        document.getElementById('form-due-preview').textContent = val ? formatYMDWeek(val) : '';
+      }
+
+      function init() {
+        if (IS_REMOTE) {
+          // 先讀取本機快取讓畫面秒開，再背景同步最新試算表資料
+          state = { colleagues: [...DEFAULT_COLLEAGUES], colleagueColors: {}, tags: [...DEFAULT_TAGS], tasks: [], transferLogs: [] };
+          const syncBtn = document.getElementById('btn-gas-sync');
+          syncBtn.classList.remove('hidden');
+          syncBtn.addEventListener('click', () => {
+            SFX.click();
+            syncWithCloud('getAppData', [], { silent: false });
+          });
+        } else {
+          loadState();
+        }
+
+        document.getElementById('form-due').value = relDateStr(1);
+        updateDuePreview();
+
+        // Auth Passcode Modal
+        document.getElementById('auth-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const val = document.getElementById('auth-token-input').value.trim();
+          saveTeamToken(val);
+          document.getElementById('auth-error-text').textContent = '驗證中...';
+          const ok = await syncWithCloud('getAppData', [], { silent: false });
+          if (ok) closeAuthModal();
+        });
+        document.getElementById('btn-change-passcode').addEventListener('click', () => openAuthModal(''));
+
+        // Top Hero Send Button & Nav Tabs
+        document.getElementById('btn-hero-send').addEventListener('click', () => { SFX.click(); switchPage('send'); });
+        document.getElementById('btn-back-overview').addEventListener('click', () => { SFX.click(); switchPage('overview'); });
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.addEventListener('click', () => { SFX.click(); switchPage(btn.dataset.page); });
+        });
+
+        // Kanban Left/Right Scroll Buttons
+        document.querySelectorAll('[data-scroll-board]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const board = document.getElementById(btn.dataset.scrollBoard);
+            const dir = Number(btn.dataset.dir);
+            if (board) board.scrollBy({ left: dir * 304, behavior: 'smooth' });
+            SFX.click();
+          });
+        });
+
+        // Overview Scope Toggle
+        document.getElementById('btn-scope-current').addEventListener('click', () => {
+          overviewShowAll = false; SFX.click(); renderOverview();
+        });
+        document.getElementById('btn-scope-all').addEventListener('click', () => {
+          overviewShowAll = true; SFX.click(); renderOverview();
+        });
+
+        // Overview Completed / Incomplete Toggle
+        document.getElementById('btn-comp-all').addEventListener('click', () => {
+          overviewCompFilter = 'all'; SFX.click(); renderOverview();
+        });
+        document.getElementById('btn-comp-undone').addEventListener('click', () => {
+          overviewCompFilter = 'undone';
+          if (document.getElementById('ov-filter-status').value === '已完成') {
+            document.getElementById('ov-filter-status').value = '';
+          }
+          SFX.click(); renderOverview();
+        });
+        document.getElementById('btn-comp-done').addEventListener('click', () => {
+          overviewCompFilter = 'done';
+          document.getElementById('ov-filter-status').value = '';
+          SFX.click(); renderOverview();
+        });
+
+        // Overview Filters
+        ['ov-search', 'ov-filter-assignee', 'ov-filter-status', 'ov-filter-tag'].forEach(id => {
+          document.getElementById(id).addEventListener('input', renderOverview);
+          document.getElementById(id).addEventListener('change', renderOverview);
+        });
+
+        // Log Modal
+        document.getElementById('btn-open-log-modal').addEventListener('click', () => {
+          SFX.click();
+          document.getElementById('modal-log-list').innerHTML = renderLogHtml(state.transferLogs);
+          document.getElementById('log-modal').classList.remove('hidden');
+        });
+        document.getElementById('btn-close-log-modal').addEventListener('click', () => {
+          document.getElementById('log-modal').classList.add('hidden');
+        });
+
+        // Send Task Form Helpers
+        document.getElementById('form-due').addEventListener('change', updateDuePreview);
+        document.getElementById('btn-assign-self').addEventListener('click', () => {
+          const sender = document.getElementById('form-sender').value;
+          if (!sender) return;
+          selectedAssignees.add(sender); SFX.click(); renderAssigneeChips();
+        });
+        document.getElementById('btn-assign-all').addEventListener('click', () => {
+          state.colleagues.forEach(c => selectedAssignees.add(c)); SFX.click(); renderAssigneeChips();
+        });
+        document.getElementById('btn-assign-clear').addEventListener('click', () => {
+          selectedAssignees.clear(); SFX.click(); renderAssigneeChips();
+        });
+
+        document.getElementById('send-task-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const sender = document.getElementById('form-sender').value;
+          const assignees = Array.from(selectedAssignees);
+          const title = document.getElementById('form-title').value.trim();
+          const dueDate = document.getElementById('form-due').value;
+          const progress = document.getElementById('form-progress').value.trim();
+          const nextStep = document.getElementById('form-next-step').value.trim();
+          const tag = document.getElementById('form-tag').value.trim();
+
+          if (!sender) return showToast('請選擇寄件人！', 'error');
+          if (!assignees.length) return showToast('請至少選擇一位指定人！', 'error');
+          if (!title) return showToast('請填寫任務事項！', 'error');
+          if (!dueDate) return showToast('請選擇完成限期！', 'error');
+
+          const ts = formatTimestamp();
+          const newTasks = [];
+          const newLogs = [];
+          assignees.forEach((a, idx) => {
+            const st = (a === sender) ? '待處理' : '待指定人拆信';
+            const taskItem = {
+              id: 't_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 1000),
+              timestamp: ts,
+              sender,
+              assignee: a,
+              title,
+              dueDate,
+              status: st,
+              progress,
+              nextStep,
+              tag
+            };
+            state.tasks.unshift(taskItem);
+            newTasks.push(taskItem);
+            newLogs.push(logEvent({ action: '飛鴿寄出', from: sender, to: a, sender, title, status: st }));
+          });
+
+          saveState();
+          renderAll();
+          if (IS_REMOTE) syncWithCloud('createTasks', [newTasks, newLogs], { silent: true });
+
+          playPigeonAnimation(sender, assignees, () => {
+            selectedAssignees.clear();
+            document.getElementById('form-title').value = '';
+            document.getElementById('form-progress').value = '';
+            document.getElementById('form-tag').value = '';
+            document.getElementById('form-next-step').value = '';
+            renderAssigneeChips();
+            showToast(`🕊️ 已成功放飛 ${assignees.length} 隻飛鴿！`, 'success');
+          });
+        });
+
+        document.getElementById('btn-skip-anim').addEventListener('click', finishPigeonAnimation);
+
+        // Advanced Kanban Filters
+        ['adv-search', 'adv-filter-status', 'adv-filter-tag'].forEach(id => {
+          document.getElementById(id).addEventListener('input', renderAdvancedKanban);
+          document.getElementById(id).addEventListener('change', renderAdvancedKanban);
+        });
+
+        // Settings Events
+        document.getElementById('btn-add-tag').addEventListener('click', () => {
+          const inp = document.getElementById('new-tag-input');
+          let val = inp.value.trim();
+          if (!val) return;
+          if (!val.startsWith('#')) val = '#' + val;
+          if (state.tags.includes(val)) return showToast('該標籤已存在！', 'error');
+          state.tags.push(val);
+          inp.value = '';
+          SFX.coin(); saveState(); renderAll();
+          showToast(`🏷️ 已新增標籤「${val}」`, 'success');
+          if (IS_REMOTE) syncWithCloud('saveTags', [state.tags, '', '', false], { silent: true });
+        });
+
+        document.getElementById('btn-add-colleague').addEventListener('click', () => {
+          const inp = document.getElementById('new-colleague-input');
+          const name = inp.value.trim();
+          if (!name) return;
+          if (state.colleagues.includes(name)) return showToast('該同事已在同事名冊中！', 'error');
+          state.colleagues.push(name);
+          getColleagueStyle(name);
+          inp.value = '';
+          SFX.oneup(); saveState(); renderAll();
+          showToast(`⭐ 已新增同事「${name}」`, 'success');
+          if (IS_REMOTE) syncWithCloud('saveColleagues', [state.colleagues, state.colleagueColors], { silent: true });
+        });
+
+        document.getElementById('btn-reset-colleague-order').addEventListener('click', () => {
+          const extras = state.colleagues.filter(c => !DEFAULT_COLLEAGUES.includes(c));
+          state.colleagues = [...DEFAULT_COLLEAGUES.filter(c => state.colleagues.includes(c)), ...extras];
+          SFX.click(); saveState(); renderAll();
+          showToast('已恢復預設同事順序', 'info');
+          if (IS_REMOTE) syncWithCloud('saveColleagues', [state.colleagues, state.colleagueColors], { silent: true });
+        });
+
+        document.getElementById('btn-toggle-sfx').addEventListener('click', () => {
+          sfxEnabled = !sfxEnabled;
+          localStorage.setItem(STORAGE_SFX_KEY, String(sfxEnabled));
+          if (sfxEnabled) SFX.coin();
+          renderSettings();
+        });
+
+        document.querySelectorAll('.sfx-test-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const k = btn.dataset.sfx;
+            if (SFX[k]) SFX[k]();
+          });
+        });
+
+        document.getElementById('btn-settings-clear-log').addEventListener('click', () => {
+          openConfirm('清空日誌', '確定要清空所有驛站異動日誌嗎？', () => {
+            state.transferLogs = [];
+            saveState(); renderAll(); showToast('已清空異動日誌', 'info');
+            if (IS_REMOTE) syncWithCloud('clearTransferLogs', [], { silent: true });
+          });
+        });
+
+        document.getElementById('btn-reset-demo-data').addEventListener('click', () => {
+          openConfirm('重設範例資料', '確定要還原初始範例任務與同事名冊嗎？', () => {
+            state = buildSeedState();
+            saveState(); renderAll(); showToast('已重設範例資料', 'success');
+            if (IS_REMOTE) syncWithCloud('resetDemoData', [state], { silent: true });
+          });
+        });
+
+        // Task Edit Modal Events
+        document.getElementById('btn-close-task-modal').addEventListener('click', closeTaskModal);
+        document.getElementById('edit-due').addEventListener('change', (e) => {
+          document.getElementById('edit-due-text').textContent = formatYMDWeek(e.target.value);
+        });
+        document.getElementById('edit-task-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const t = state.tasks.find(x => x.id === document.getElementById('edit-id').value);
+          if (!t) return;
+          const oldAssignee = t.assignee;
+          const oldProgress = t.progress || '';
+          const newAssignee = document.getElementById('edit-assignee').value;
+          const newProgress = document.getElementById('edit-progress').value.trim();
+
+          t.sender = document.getElementById('edit-sender').value;
+          t.assignee = newAssignee;
+          t.title = document.getElementById('edit-title').value.trim();
+          t.dueDate = document.getElementById('edit-due').value;
+          t.status = document.getElementById('edit-status').value;
+          t.progress = newProgress;
+          t.tag = document.getElementById('edit-tag').value.trim();
+          t.nextStep = document.getElementById('edit-next-step').value.trim();
+
+          let logEntry = null;
+          if (oldAssignee !== newAssignee) {
+            logEntry = logEvent({ action: '編輯改派', from: oldAssignee, to: newAssignee, sender: t.sender, title: t.title, status: t.status });
+          } else if (oldProgress !== newProgress) {
+            logEntry = logEvent({ action: '進度更新', from: t.assignee, to: t.assignee, sender: t.sender, title: t.title, status: newProgress || '（清空進度）' });
+          }
+          SFX.coin(); saveState(); closeTaskModal(); renderAll();
+          showToast('💾 密函與進度已儲存！', 'success');
+          if (IS_REMOTE) syncWithCloud('updateTask', [t, logEntry], { silent: true });
+        });
+
+        document.getElementById('btn-delete-task').addEventListener('click', () => {
+          const id = document.getElementById('edit-id').value;
+          const t = state.tasks.find(x => x.id === id);
+          if (!t) return;
+          openConfirm('刪除任務', `確定要刪除「${t.title}」嗎？`, () => {
+            const logEntry = logEvent({ action: '刪除任務', from: t.assignee, to: t.assignee, sender: t.sender, title: t.title, status: '已刪除' });
+            state.tasks = state.tasks.filter(x => x.id !== id);
+            saveState(); closeTaskModal(); renderAll();
+            showToast('🗑️ 任務已刪除', 'info');
+            if (IS_REMOTE) syncWithCloud('deleteTask', [t.id, logEntry], { silent: true });
+          });
+        });
+
+        // Confirm Modal Events
+        document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+          if (confirmHandler) confirmHandler();
+          closeConfirm();
+        });
+
+        // Start on Default Home Page: 任務總覽
+        switchPage('overview');
+
+        if (IS_REMOTE) {
+          showToast('☁️ 正在載入 Google 試算表資料...', 'info');
+          syncWithCloud('getAppData', [], { silent: false });
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
