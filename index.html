@@ -344,6 +344,15 @@
     .pixel-input:focus, .pixel-select:focus, .pixel-textarea:focus {
       box-shadow: 0 0 0 3px rgba(251, 208, 0, 0.75);
     }
+    input[type="date"].pixel-input {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 40px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
 
     /* =========================================================
        COLLEAGUE AVATAR & COLORED NAME BADGES
@@ -1010,6 +1019,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+      min-width: 0;
     }
     .form-field.full {
       grid-column: 1 / -1;
@@ -1025,6 +1035,21 @@
     }
     .req-star { color: #dc2626; }
     .opt-note { font-size: 0.75rem; color: #786548; font-weight: 700; }
+
+    .assignee-action-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .assignee-action-row .pixel-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      white-space: nowrap;
+      padding: 6px 6px;
+      font-size: 0.8rem;
+    }
 
     .assignee-chips-wrap {
       display: flex;
@@ -1554,29 +1579,21 @@
 
           <form id="send-task-form" novalidate>
             <div class="form-grid">
-              <div class="form-field">
+              <div class="form-field full">
                 <label class="form-label" for="form-sender">
                   <span>寄件人 <span class="req-star">*</span></span>
                 </label>
                 <select id="form-sender" class="pixel-select" required></select>
               </div>
 
-              <div class="form-field">
-                <label class="form-label" for="form-due">
-                  <span>完成限期 <span class="req-star">*</span></span>
-                  <span id="form-due-preview" class="opt-note"></span>
-                </label>
-                <input id="form-due" type="date" class="pixel-input" required />
-              </div>
-
               <div class="form-field full">
                 <div class="form-label">
                   <span>指定人（可多選） <span class="req-star">*</span></span>
-                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button id="btn-assign-self" type="button" class="pixel-btn pixel-btn-sm pixel-btn-gold">📌 寄給自己</button>
-                    <button id="btn-assign-all" type="button" class="pixel-btn pixel-btn-sm">✨ 全選</button>
-                    <button id="btn-assign-clear" type="button" class="pixel-btn pixel-btn-sm">清除</button>
-                  </div>
+                </div>
+                <div class="assignee-action-row">
+                  <button id="btn-assign-self" type="button" class="pixel-btn pixel-btn-sm">📌 寄給自己</button>
+                  <button id="btn-assign-all" type="button" class="pixel-btn pixel-btn-sm">✨ 全選</button>
+                  <button id="btn-assign-clear" type="button" class="pixel-btn pixel-btn-sm">清除</button>
                 </div>
                 <div id="assignee-chips" class="assignee-chips-wrap"></div>
                 <div class="opt-note" style="margin-top:2px;">
@@ -1589,6 +1606,14 @@
                   <span>任務事項 <span class="req-star">*</span></span>
                 </label>
                 <input id="form-title" type="text" class="pixel-input" placeholder="例如：確認 Q4 活動報價單並回傳財務部" required />
+              </div>
+
+              <div class="form-field full">
+                <label class="form-label" for="form-due">
+                  <span>完成限期 <span class="req-star">*</span></span>
+                  <span id="form-due-preview" class="opt-note"></span>
+                </label>
+                <input id="form-due" type="date" class="pixel-input" required />
               </div>
 
               <div class="form-field full">
@@ -1832,7 +1857,7 @@
 
   <!-- =======================================================
        OVERLAY: 90s MARIO 16-BIT PIXEL PIGEON FLIGHT ANIMATION
-       ======================================================= -->
+       ========================================================= -->
   <div id="pigeon-overlay" class="pigeon-overlay hidden" aria-live="polite">
     <div class="pigeon-stage-wrap">
       <canvas id="pigeon-canvas"></canvas>
@@ -1856,7 +1881,7 @@
          貼在下方引號內！
          範例：const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxxxx.../exec';
          ========================================================= */
-      const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzsqX6Xrhy-WeukEsYA7IS0iLKVdqO7sYBgVDKNfOBAeJ3Jt2z52cq4MDQnpoz-6IDQ/exec';
+       const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzsqX6Xrhy-WeukEsYA7IS0iLKVdqO7sYBgVDKNfOBAeJ3Jt2z52cq4MDQnpoz-6IDQ/exec';
 
       /* =========================================================
          1. CONSTANTS, DEFAULTS & STATE
@@ -3244,7 +3269,6 @@
 
       function init() {
         if (IS_REMOTE) {
-          // 先讀取本機快取讓畫面秒開，再背景同步最新試算表資料
           state = { colleagues: [...DEFAULT_COLLEAGUES], colleagueColors: {}, tags: [...DEFAULT_TAGS], tasks: [], transferLogs: [] };
           const syncBtn = document.getElementById('btn-gas-sync');
           syncBtn.classList.remove('hidden');
