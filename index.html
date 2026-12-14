@@ -926,6 +926,63 @@
       opacity: 0.45;
     }
 
+    .slip-add-card {
+      border: 2px dashed #8c6d43;
+      background: rgba(255, 253, 248, 0.78);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    }
+    .slip-add-card:hover:not(.is-editing) {
+      background: #fff8e6;
+      border-color: #1b1b2f;
+      border-style: solid;
+    }
+    .slip-add-card.is-editing {
+      cursor: default;
+      border-style: solid;
+      border-color: #1b1b2f;
+      background: #fffdf8;
+      box-shadow: 0 3px 0 #1b1b2f;
+    }
+    .slip-add-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 2px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #6b5331;
+    }
+    .slip-add-card:hover .slip-add-trigger {
+      color: #1b1b2f;
+    }
+    .slip-add-form {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slip-add-input {
+      padding: 6px 8px;
+      font-size: 0.84rem;
+    }
+    .slip-add-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .slip-add-date {
+      padding: 4px 7px;
+      font-size: 0.78rem;
+      min-height: 32px !important;
+    }
+    .slip-add-sender {
+      width: auto;
+      padding: 3px 6px;
+      font-size: 0.76rem;
+    }
+
     .slip-card.is-urgent {
       border: 3px solid #dc2626;
       background: linear-gradient(180deg, #fff5f5 0%, #ffe4e6 100%);
@@ -1035,21 +1092,6 @@
     }
     .req-star { color: #dc2626; }
     .opt-note { font-size: 0.75rem; color: #786548; font-weight: 700; }
-
-    .assignee-action-row {
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      gap: 6px;
-      width: 100%;
-    }
-    .assignee-action-row .pixel-btn {
-      flex: 1 1 0;
-      min-width: 0;
-      white-space: nowrap;
-      padding: 6px 6px;
-      font-size: 0.8rem;
-    }
 
     .assignee-chips-wrap {
       display: flex;
@@ -1483,6 +1525,7 @@
           <select id="ov-filter-assignee" class="pixel-select"></select>
           <select id="ov-filter-status" class="pixel-select">
             <option value="">全部細項狀態</option>
+            <option value="__NOT_DONE__">除了已完成</option>
             <option value="待指定人拆信">待指定人拆信</option>
             <option value="待處理">待處理</option>
             <option value="進行中">進行中</option>
@@ -1553,6 +1596,7 @@
           <input id="adv-search" type="text" class="pixel-input" placeholder="🔍 搜尋任務事項、寄件人、目前進度或下一步指令..." />
           <select id="adv-filter-status" class="pixel-select">
             <option value="">全部狀態</option>
+            <option value="__NOT_DONE__">除了已完成</option>
             <option value="待指定人拆信">待指定人拆信</option>
             <option value="待處理">待處理</option>
             <option value="進行中">進行中</option>
@@ -1589,11 +1633,7 @@
               <div class="form-field full">
                 <div class="form-label">
                   <span>指定人（可多選） <span class="req-star">*</span></span>
-                </div>
-                <div class="assignee-action-row">
-                  <button id="btn-assign-self" type="button" class="pixel-btn pixel-btn-sm">📌 寄給自己</button>
-                  <button id="btn-assign-all" type="button" class="pixel-btn pixel-btn-sm">✨ 全選</button>
-                  <button id="btn-assign-clear" type="button" class="pixel-btn pixel-btn-sm">清除</button>
+                  <button id="btn-assign-all" type="button" class="pixel-btn pixel-btn-xs">✨ 全選</button>
                 </div>
                 <div id="assignee-chips" class="assignee-chips-wrap"></div>
                 <div class="opt-note" style="margin-top:2px;">
@@ -2047,6 +2087,11 @@
           tasks: Array.isArray(data.tasks) ? data.tasks.map(t => ({ ...t, progress: t.progress || '' })) : [],
           transferLogs: Array.isArray(data.transferLogs) ? data.transferLogs : []
         };
+        if (selectedAssignees.size === 0 && state.colleagues.length > 0) {
+          const senderEl = document.getElementById('form-sender');
+          const defSender = (senderEl && state.colleagues.includes(senderEl.value)) ? senderEl.value : state.colleagues[0];
+          selectedAssignees = new Set([defSender]);
+        }
       }
 
       function setSyncButtonBusy(busy) {
@@ -2058,26 +2103,20 @@
       }
 
       async function syncWithCloud(fnName, args = [], { silent = false } = {}) {
-        if (!IS_REMOTE) {
-          saveState();
-          return true;
-        }
+        if (!IS_REMOTE) return false;
         setSyncButtonBusy(true);
         try {
           const fresh = await callRemote(fnName, args);
-          if (fresh) {
-            applyServerState(fresh);
-            saveState();
-            renderAll();
-          }
+          applyServerState(fresh);
+          renderAll();
           if (!silent) showToast('☁️ 已與 Google 試算表同步', 'success');
           return true;
         } catch (err) {
           console.error('Cloud sync error:', err);
           if (err && err.code === 'UNAUTHORIZED') {
-            openAuthModal(err.message || '請輸入正確的團隊通關密語');
-          } else {
-            showToast('⚠️ 試算表同步失敗：' + (err && err.message ? err.message : '請檢查網路或 API 網址'), 'error');
+            openAuthModal(err.message || '團隊通關密語不正確');
+          } else if (!silent) {
+            showToast('⚠️ 試算表同步失敗：' + ((err && err.message) || '請稍後重試'), 'error');
           }
           return false;
         } finally {
@@ -2133,6 +2172,59 @@
         if (!task || task.status === '已完成' || task.status === '已擱置') return false;
         const diff = getDaysDiff(task.dueDate);
         return diff !== null && diff <= 1;
+      }
+
+      function parseInputTime(task) {
+        if (task && task.timestamp) {
+          const m = String(task.timestamp).trim().match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+          if (m) {
+            return new Date(
+              Number(m[1]),
+              Number(m[2]) - 1,
+              Number(m[3]),
+              Number(m[4] || 0),
+              Number(m[5] || 0),
+              Number(m[6] || 0)
+            ).getTime();
+          }
+        }
+        return null;
+      }
+
+      function parseIdSequence(task) {
+        const id = String((task && task.id) || '');
+        let m = id.match(/^t_(\d{10,})_/);
+        if (m) return Number(m[1]);
+        m = id.match(/^t_(?:seed|sheet)_(\d+)/);
+        if (m) return Number(m[1]);
+        return null;
+      }
+
+      // 看板排序：緊急 > 到期日先的靠前 > 限期日相同時輸入日期先的靠前
+      function compareKanbanTasks(a, b, indexMap) {
+        const urgA = isUrgentTask(a) ? 0 : 1;
+        const urgB = isUrgentTask(b) ? 0 : 1;
+        if (urgA !== urgB) return urgA - urgB;
+
+        const dA = parseYMD(a.dueDate);
+        const dB = parseYMD(b.dueDate);
+        const timeA = dA ? dA.getTime() : Number.MAX_SAFE_INTEGER;
+        const timeB = dB ? dB.getTime() : Number.MAX_SAFE_INTEGER;
+        if (timeA !== timeB) return timeA - timeB;
+
+        const inA = parseInputTime(a);
+        const inB = parseInputTime(b);
+        if (inA !== null && inB !== null && inA !== inB) return inA - inB;
+        if (inA !== null && inB === null) return -1;
+        if (inA === null && inB !== null) return 1;
+
+        const seqA = parseIdSequence(a);
+        const seqB = parseIdSequence(b);
+        if (seqA !== null && seqB !== null && seqA !== seqB) return seqA - seqB;
+
+        const idxA = indexMap ? (indexMap.get(a.id) ?? 0) : 0;
+        const idxB = indexMap ? (indexMap.get(b.id) ?? 0) : 0;
+        return idxB - idxA;
       }
 
       function isDefaultMonthVisible(task) {
@@ -2491,51 +2583,69 @@
 
       function populateSelects() {
         const colOpts = state.colleagues.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        const tagOpts = state.tags.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
 
         const formSender = document.getElementById('form-sender');
-        const prevSender = formSender.value;
-        formSender.innerHTML = colOpts;
-        if (prevSender && state.colleagues.includes(prevSender)) formSender.value = prevSender;
+        if (formSender) {
+          const prevSender = formSender.value;
+          formSender.innerHTML = colOpts;
+          if (prevSender && state.colleagues.includes(prevSender)) formSender.value = prevSender;
+          formSender.dataset.prevSender = formSender.value;
+        }
 
         const editSender = document.getElementById('edit-sender');
+        if (editSender) {
+          const prev = editSender.value;
+          editSender.innerHTML = `<option value="—">—</option>` + colOpts;
+          if (prev) editSender.value = prev;
+        }
+
         const editAssignee = document.getElementById('edit-assignee');
-        editSender.innerHTML = `<option value="—">—（無寄件人）</option>` + colOpts;
-        editAssignee.innerHTML = colOpts;
+        if (editAssignee) {
+          const prev = editAssignee.value;
+          editAssignee.innerHTML = colOpts;
+          if (prev && state.colleagues.includes(prev)) editAssignee.value = prev;
+        }
 
         const ovAss = document.getElementById('ov-filter-assignee');
-        const prevOvAss = ovAss.value;
-        ovAss.innerHTML = `<option value="">全部指定人</option>` + colOpts;
-        if (prevOvAss) ovAss.value = prevOvAss;
+        if (ovAss) {
+          const prev = ovAss.value;
+          ovAss.innerHTML = `<option value="">全部指定人</option>` + colOpts;
+          if (prev && state.colleagues.includes(prev)) ovAss.value = prev;
+        }
 
-        const tagOpts = `<option value="">全部標籤</option>` +
-          state.tags.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
         ['ov-filter-tag', 'adv-filter-tag'].forEach(id => {
-          const el = document.getElementById(id);
-          const prev = el.value;
-          el.innerHTML = tagOpts;
-          if (prev && state.tags.includes(prev)) el.value = prev;
+          const sel = document.getElementById(id);
+          if (!sel) return;
+          const prev = sel.value;
+          sel.innerHTML = `<option value="">全部標籤</option>` + tagOpts;
+          if (prev && state.tags.includes(prev)) sel.value = prev;
         });
       }
 
       function renderAssigneeChips() {
         const wrap = document.getElementById('assignee-chips');
         if (!wrap) return;
-        Array.from(selectedAssignees).forEach(c => {
-          if (!state.colleagues.includes(c)) selectedAssignees.delete(c);
-        });
+        selectedAssignees = new Set(Array.from(selectedAssignees).filter(c => state.colleagues.includes(c)));
         wrap.innerHTML = state.colleagues.map(c => {
-          const sel = selectedAssignees.has(c);
+          const isSel = selectedAssignees.has(c);
           return `
-            <button type="button" class="assignee-chip ${sel ? 'selected' : ''}" data-assignee="${escapeHtml(c)}">
-              <span>${sel ? '☑️' : '⬜'}</span>
+            <button type="button" class="assignee-chip ${isSel ? 'selected' : ''}" data-assignee-chip="${escapeHtml(c)}" aria-pressed="${isSel}">
+              <span>${isSel ? '☑️' : '⬜'}</span>
               ${renderColleagueBadge(c)}
             </button>
           `;
         }).join('');
 
-        wrap.querySelectorAll('.assignee-chip').forEach(btn => {
+        const toggleAllBtn = document.getElementById('btn-assign-all');
+        if (toggleAllBtn) {
+          const isAllSelected = state.colleagues.length > 0 && state.colleagues.every(c => selectedAssignees.has(c));
+          toggleAllBtn.textContent = isAllSelected ? '✖️ 取消全選' : '✨ 全選';
+        }
+
+        wrap.querySelectorAll('[data-assignee-chip]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const name = btn.dataset.assignee;
+            const name = btn.dataset.assigneeChip;
             if (selectedAssignees.has(name)) selectedAssignees.delete(name);
             else selectedAssignees.add(name);
             SFX.click();
@@ -2644,7 +2754,7 @@
           });
         });
 
-        container.querySelectorAll('.slip-card').forEach(card => {
+        container.querySelectorAll('.slip-card:not(.slip-add-card)').forEach(card => {
           card.addEventListener('dragstart', (e) => {
             draggedTaskId = card.dataset.taskId;
             card.classList.add('dragging');
@@ -2658,6 +2768,94 @@
           card.addEventListener('click', (e) => {
             if (e.target.closest('select, button, [data-edit-progress]')) return;
             openTaskModal(card.dataset.taskId);
+          });
+        });
+
+        // Quick-Add Card Interactions at Bottom of Scroll Kanban
+        container.querySelectorAll('.slip-add-card').forEach(addCard => {
+          const colName = addCard.dataset.quickAddCol;
+          const trigger = addCard.querySelector('.slip-add-trigger');
+          const form = addCard.querySelector('.slip-add-form');
+          const titleInput = form.querySelector('input[name="title"]');
+          const dueInput = form.querySelector('input[name="dueDate"]');
+          const senderSelect = form.querySelector('select[name="sender"]');
+          const cancelBtn = form.querySelector('[data-cancel-quick-add]');
+
+          const openQuickAdd = () => {
+            if (addCard.classList.contains('is-editing')) return;
+            addCard.classList.add('is-editing');
+            trigger.classList.add('hidden');
+            form.classList.remove('hidden');
+            dueInput.value = relDateStr(1);
+            senderSelect.value = colName;
+            SFX.click();
+            setTimeout(() => titleInput.focus(), 20);
+          };
+
+          const closeQuickAdd = () => {
+            addCard.classList.remove('is-editing');
+            form.classList.add('hidden');
+            trigger.classList.remove('hidden');
+            titleInput.value = '';
+          };
+
+          addCard.addEventListener('click', (e) => {
+            if (addCard.classList.contains('is-editing')) return;
+            e.stopPropagation();
+            openQuickAdd();
+          });
+
+          cancelBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            SFX.click();
+            closeQuickAdd();
+          });
+
+          titleInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              closeQuickAdd();
+            }
+          });
+
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const title = titleInput.value.trim();
+            const dueDate = dueInput.value || relDateStr(1);
+            const sender = senderSelect.value || colName;
+            if (!title) {
+              showToast('請輸入任務事項！', 'error');
+              titleInput.focus();
+              return;
+            }
+            const status = (sender === colName) ? '待處理' : '待指定人拆信';
+            const taskItem = {
+              id: 't_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+              timestamp: formatTimestamp(),
+              sender,
+              assignee: colName,
+              title,
+              dueDate,
+              status,
+              progress: '',
+              nextStep: '',
+              tag: ''
+            };
+            state.tasks.unshift(taskItem);
+            const logEntry = logEvent({
+              action: '看板新增任務',
+              from: sender,
+              to: colName,
+              sender,
+              title,
+              status
+            });
+            SFX.coin();
+            saveState();
+            renderAll();
+            showToast(`📜 已為「${colName}」新增任務！`, 'success');
+            if (IS_REMOTE) syncWithCloud('createTasks', [[taskItem], [logEntry]], { silent: true });
           });
         });
 
@@ -2736,7 +2934,11 @@
           if (overviewCompFilter === 'done' && t.status !== '已完成') return false;
           if (overviewCompFilter === 'undone' && t.status === '已完成') return false;
           if (fAss && t.assignee !== fAss) return false;
-          if (fSt && t.status !== fSt) return false;
+          if (fSt === '__NOT_DONE__') {
+            if (t.status === '已完成') return false;
+          } else if (fSt && t.status !== fSt) {
+            return false;
+          }
           if (fTag && !(t.tag || '').split(/\s+/).includes(fTag)) return false;
           if (q) {
             const hay = `${t.title} ${t.assignee} ${t.progress || ''} ${t.nextStep} ${t.tag}`.toLowerCase();
@@ -2832,14 +3034,48 @@
       /* =========================================================
          10. RENDER PAGE 2: 捲軸看板
          ========================================================= */
+      function buildQuickAddCardHtml(col) {
+        const senderOptionsHtml = state.colleagues.map(c =>
+          `<option value="${escapeHtml(c)}" ${c === col ? 'selected' : ''}>${escapeHtml(c)}</option>`
+        ).join('');
+
+        return `
+          <div class="slip-card slip-add-card" data-quick-add-col="${escapeHtml(col)}">
+            <div class="slip-add-trigger">
+              <span>＋</span>
+              <span>新增任務</span>
+            </div>
+            <form class="slip-add-form hidden" data-quick-add-form="${escapeHtml(col)}">
+              <input type="text" class="pixel-input slip-add-input" name="title" placeholder="輸入任務事項..." required />
+              <div class="slip-add-row">
+                <input type="date" class="pixel-input slip-add-date" name="dueDate" value="${relDateStr(1)}" required />
+              </div>
+              <div class="slip-add-row" style="justify-content:space-between;">
+                <label style="font-size:0.74rem; font-weight:800; color:#5c4b32; display:inline-flex; align-items:center; gap:3px;">
+                  寄件：
+                  <select class="pixel-select slip-add-sender" name="sender">${senderOptionsHtml}</select>
+                </label>
+                <div style="display:flex; gap:4px;">
+                  <button type="button" class="pixel-btn pixel-btn-xs" data-cancel-quick-add="${escapeHtml(col)}">取消</button>
+                  <button type="submit" class="pixel-btn pixel-btn-xs pixel-btn-green">新增</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
       function renderScrollKanban() {
         const board = document.getElementById('scroll-kanban-board');
         const prevScrollLeft = board.scrollLeft;
+        const indexMap = new Map(state.tasks.map((t, i) => [t.id, i]));
         const visibleTasks = state.tasks.filter(isDefaultMonthVisible);
 
         board.innerHTML = state.colleagues.map((col, idx) => {
-          const colTasks = visibleTasks.filter(t => t.assignee === col);
-          const cardsHtml = colTasks.length ? colTasks.map(t => {
+          const colTasks = visibleTasks
+            .filter(t => t.assignee === col)
+            .sort((a, b) => compareKanbanTasks(a, b, indexMap));
+          const cardsHtml = colTasks.map(t => {
             const urgent = isUrgentTask(t);
             const rem = getRemainingInfo(t);
             return `
@@ -2856,7 +3092,9 @@
                 </div>
               </div>
             `;
-          }).join('') : `<div class="scroll-empty">捲軸暫無任務</div>`;
+          }).join('');
+
+          const addCardHtml = buildQuickAddCardHtml(col);
 
           return `
             <div class="scroll-column" data-colleague="${escapeHtml(col)}">
@@ -2870,7 +3108,7 @@
                     <span class="scroll-seal">${colTasks.length}</span>
                   </div>
                 </div>
-                <div class="scroll-cards">${cardsHtml}</div>
+                <div class="scroll-cards">${cardsHtml}${addCardHtml}</div>
               </div>
               <div class="scroll-roller"></div>
             </div>
@@ -2890,9 +3128,15 @@
         const q = (document.getElementById('adv-search').value || '').trim().toLowerCase();
         const fSt = document.getElementById('adv-filter-status').value;
         const fTag = document.getElementById('adv-filter-tag').value;
+        const hasFilter = Boolean(q || fSt || fTag);
+        const indexMap = new Map(state.tasks.map((t, i) => [t.id, i]));
 
         const visibleTasks = state.tasks.filter(isDefaultMonthVisible).filter(t => {
-          if (fSt && t.status !== fSt) return false;
+          if (fSt === '__NOT_DONE__') {
+            if (t.status === '已完成') return false;
+          } else if (fSt && t.status !== fSt) {
+            return false;
+          }
           if (fTag && !(t.tag || '').split(/\s+/).includes(fTag)) return false;
           if (q) {
             const hay = `${t.title} ${t.sender} ${t.assignee} ${t.progress || ''} ${t.nextStep} ${t.tag}`.toLowerCase();
@@ -2902,7 +3146,9 @@
         });
 
         board.innerHTML = state.colleagues.map((col, idx) => {
-          const colTasks = visibleTasks.filter(t => t.assignee === col);
+          const colTasks = visibleTasks
+            .filter(t => t.assignee === col)
+            .sort((a, b) => compareKanbanTasks(a, b, indexMap));
           const cardsHtml = colTasks.length ? colTasks.map(t => {
             const urgent = isUrgentTask(t);
             const rem = getRemainingInfo(t);
@@ -2929,7 +3175,9 @@
                 </div>
               </div>
             `;
-          }).join('') : `<div class="scroll-empty">無符合條件的任務</div>`;
+          }).join('') : (hasFilter ? `<div class="scroll-empty" style="padding:10px 8px;">無符合條件的任務</div>` : '');
+
+          const addCardHtml = buildQuickAddCardHtml(col);
 
           return `
             <div class="scroll-column" data-colleague="${escapeHtml(col)}">
@@ -2943,7 +3191,7 @@
                     <span class="scroll-seal">${colTasks.length}</span>
                   </div>
                 </div>
-                <div class="scroll-cards">${cardsHtml}</div>
+                <div class="scroll-cards">${cardsHtml}${addCardHtml}</div>
               </div>
               <div class="scroll-roller"></div>
             </div>
@@ -3332,11 +3580,22 @@
         });
         document.getElementById('btn-comp-done').addEventListener('click', () => {
           overviewCompFilter = 'done';
-          document.getElementById('ov-filter-status').value = '';
+          const stVal = document.getElementById('ov-filter-status').value;
+          if (stVal === '__NOT_DONE__' || (stVal && stVal !== '已完成')) {
+            document.getElementById('ov-filter-status').value = '';
+          }
           SFX.click(); renderOverview();
         });
 
         // Overview Filters
+        document.getElementById('ov-filter-status').addEventListener('change', (e) => {
+          const val = e.target.value;
+          if (val === '__NOT_DONE__' && overviewCompFilter === 'done') {
+            overviewCompFilter = 'all';
+          } else if (val === '已完成' && overviewCompFilter === 'undone') {
+            overviewCompFilter = 'all';
+          }
+        });
         ['ov-search', 'ov-filter-assignee', 'ov-filter-status', 'ov-filter-tag'].forEach(id => {
           document.getElementById(id).addEventListener('input', renderOverview);
           document.getElementById(id).addEventListener('change', renderOverview);
@@ -3353,18 +3612,38 @@
         });
 
         // Send Task Form Helpers
+        populateSelects();
+        const initialSender = document.getElementById('form-sender').value;
+        if (initialSender) selectedAssignees = new Set([initialSender]);
+
+        document.getElementById('form-sender').addEventListener('change', (e) => {
+          const sel = e.target;
+          const prev = sel.dataset.prevSender || '';
+          const next = sel.value;
+          sel.dataset.prevSender = next;
+          if (selectedAssignees.size === 0 || (selectedAssignees.size === 1 && selectedAssignees.has(prev))) {
+            selectedAssignees = new Set([next]);
+            renderAssigneeChips();
+          }
+        });
+
         document.getElementById('form-due').addEventListener('change', updateDuePreview);
-        document.getElementById('btn-assign-self').addEventListener('click', () => {
-          const sender = document.getElementById('form-sender').value;
-          if (!sender) return;
-          selectedAssignees.add(sender); SFX.click(); renderAssigneeChips();
-        });
         document.getElementById('btn-assign-all').addEventListener('click', () => {
-          state.colleagues.forEach(c => selectedAssignees.add(c)); SFX.click(); renderAssigneeChips();
+          const isAllSelected = state.colleagues.length > 0 && state.colleagues.every(c => selectedAssignees.has(c));
+          if (isAllSelected) {
+            selectedAssignees.clear();
+          } else {
+            state.colleagues.forEach(c => selectedAssignees.add(c));
+          }
+          SFX.click();
+          renderAssigneeChips();
         });
-        document.getElementById('btn-assign-clear').addEventListener('click', () => {
-          selectedAssignees.clear(); SFX.click(); renderAssigneeChips();
-        });
+        const clearAssignBtn = document.getElementById('btn-assign-clear');
+        if (clearAssignBtn) {
+          clearAssignBtn.addEventListener('click', () => {
+            selectedAssignees.clear(); SFX.click(); renderAssigneeChips();
+          });
+        }
 
         document.getElementById('send-task-form').addEventListener('submit', (e) => {
           e.preventDefault();
@@ -3408,7 +3687,7 @@
           if (IS_REMOTE) syncWithCloud('createTasks', [newTasks, newLogs], { silent: true });
 
           playPigeonAnimation(sender, assignees, () => {
-            selectedAssignees.clear();
+            selectedAssignees = new Set([sender]);
             document.getElementById('form-title').value = '';
             document.getElementById('form-progress').value = '';
             document.getElementById('form-tag').value = '';
